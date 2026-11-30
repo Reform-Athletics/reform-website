@@ -100,7 +100,7 @@ Then look back at last week. Did the seats hold? If one didn't, don't just tell 
 
 ## What a full season taught me
 
-There was a season when I had three young children, including two newborns, while working, moving between military positions and finishing my bachelor's degree. There were plenty of nights I was still doing schoolwork at 11 p.m., knowing I'd do it all again the next morning.
+There was a season when I had three young children, including two newborns, while working, moving between military positions and working on my bachelor's degree. There were plenty of nights I was still doing schoolwork at 11 p.m., knowing I'd do it all again the next morning.
 
 What I learned is that being capable of carrying a tremendous amount doesn't mean you should carry it without making adjustments. Today I protect two things: my sleep and the quality of my training. My sessions aren't always the same length. Some days they're 15 or 20 minutes, some days 45, and in some training phases an hour and a half. But I adjust my training. I don't automatically eliminate it.
 
