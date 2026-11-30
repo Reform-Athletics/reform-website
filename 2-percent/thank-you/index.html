@@ -70,6 +70,10 @@ h2 em{color:var(--copper)}
 .sig span{display:block;font-family:'Jost';font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,242,240,.55);margin-top:6px}
 footer{padding:30px 0;border-top:1px solid var(--line);font-size:13px;color:rgba(243,242,240,.55)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.vid{padding:64px 0 0}
+.video{position:relative;aspect-ratio:16/9;max-width:820px;background:#141416;border:1px solid rgba(192,138,120,.35);display:flex;align-items:center;justify-content:center}
+.video .play{width:80px;height:80px;border:1px solid var(--copper);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--copper);padding-left:4px}
+.video .cap{position:absolute;left:22px;bottom:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,242,240,.6)}
 @media (max-width:760px){
 .step{grid-template-columns:1fr;gap:10px}.step .n{font-size:56px}
 .how{grid-template-columns:1fr}.how div+div{border-left:0;border-top:1px solid var(--line)}
@@ -92,6 +96,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div>Challenge ends<b>Sun, Feb 21</b></div>
 <div>Your daily 2%<b>29 minutes</b></div>
 </div>
+</div>
+</section>
+
+<section class="vid" data-preview hidden>
+<div class="wrap">
+<div class="video" role="img" aria-label="Welcome video placeholder"><span class="play" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="cap">[Welcome video] · 75 sec</span></div>
 </div>
 </section>
 
@@ -171,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <div>
 <p class="kicker">Questions</p>
 <h2 style="margin-top:14px">I'm here.</h2>
-<p>No welcome email, wrong email address at checkout, or anything else? Email me at <a href="mailto:priscilla@reformathletics.net" style="color:var(--copper)">priscilla@reformathletics.net</a> and I'll sort it out.</p>
+<p>No welcome email, wrong email address at checkout, or anything else? Email me at <a href="mailto:support@reformathletics.net" style="color:var(--copper)">support@reformathletics.net</a> and I'll sort it out.</p>
 <p>Your receipt from Stripe is in your inbox too. Full refunds are available through Sun Jan 3.</p>
 </div>
 <div>
@@ -186,6 +196,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 (function(){
+if(/[?&]preview\b/.test(location.search)){document.querySelectorAll('[data-preview]').forEach(function(e){e.hidden=false;});}
 var url='https://reformathletics.net/2-percent/';
 var btn=document.getElementById('copy'), msg=document.getElementById('copied');
 btn.addEventListener('click',function(){
