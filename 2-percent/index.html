@@ -275,9 +275,12 @@ footer{color:rgba(243,242,240,.55)}
 .rgrid cite{display:block;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
 .reviews .note{margin-top:22px}
 @media (max-width:860px){
-.podium{grid-template-columns:1fr 1fr}
-.podium>div:nth-child(3){border-left:0}
-.podium>div:nth-child(n+3){border-top:1px solid rgba(192,138,120,.35)}
+.podium{grid-template-columns:repeat(3,minmax(0,1fr))}
+.podium>div{padding:24px 12px 26px}
+.place{font-size:52px}
+.podium p{font-size:14px}.podium b{font-size:15px}
+.podium .best{grid-column:1/-1;border-left:0;border-top:1px solid rgba(192,138,120,.35);padding:26px 16px}
+.best .place{font-size:34px}
 .rgrid{grid-template-columns:1fr}
 .rgrid blockquote+blockquote{padding-left:0;border-left:0;border-top:1px solid rgba(192,138,120,.28)}
 .prize,.reviews{padding:72px 0}.vsl{padding-bottom:64px}
