@@ -1,0 +1,5 @@
+# The Standard Journal: pages are built from journal/posts during the Docker build.
+# Run `node tools/build-journal.mjs` to preview locally; don't commit the output.
+/journal/*
+!/journal/posts/
+!/journal/README.md
