@@ -425,6 +425,8 @@
       h += '<p class="proof">On average, my clients lose 10 to 15 pounds in their first four weeks.<small>Individual results vary with starting point and consistency.</small></p>';
     }
 
+    h += reviewsHtml();
+
     var ctaHead = r.tier === 'Exploring' ? 'When you’re ready, <em>we build it together.</em>' : 'Let’s turn this into <em>your plan.</em>';
     h += '<section class="cta rv"><p class="eyebrow">Your next step</p><h2>' + ctaHead + '</h2>' +
       '<p>This roadmap is the outline. On a free consult, we turn it into your actual plan, together:</p>' +
@@ -790,6 +792,18 @@
     });
   }
 
+  // ---------- Client reviews (shown on the intro and on the roadmap) ----------
+  var REVIEWS = [
+    'I have had trainers in the past but none as devoted as Priscilla. She has been more than a trainer, the time she takes to educate, provide detail tutorials, precise meal planning and her weekly check ins creates a phenomenal experience that fits into my schedule as I choose.',
+    'Enjoy her attention to detail especially considering my old injury. She offered workout modifications and checked in regularly. … I’ve lost 10lbs so far. … I miss sometimes and she encourages me to keep going and just pick up where I left off.',
+    'She developed a personalized fitness plan tailored to my goals, lifestyle, and fitness level, making it both challenging and realistic to maintain. … She meets people where they are while encouraging them to become the best versions of themselves.'
+  ];
+  function reviewsHtml() {
+    return '<section class="revs rv" aria-label="Client reviews"><p class="eyebrow">What clients say</p><div class="rev-row">' +
+      REVIEWS.map(function (t) { return '<figure class="rev"><p class="rev-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“' + esc(t) + '”</blockquote><figcaption>Client review</figcaption></figure>'; }).join('') +
+      '</div><p class="rev-hint" aria-hidden="true">Swipe for more &rarr;</p></section>';
+  }
+
   // ---------- VSL at the top of the intro ----------
   function setupVsl() {
     var v = $('vsl'); if (!v) return;
@@ -798,8 +812,34 @@
     if (yt) v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + yt[1] + '?rel=0&modestbranding=1&playsinline=1" title="Your 90-Day Roadmap, explained" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
     else if (vm) v.innerHTML = '<iframe src="https://player.vimeo.com/video/' + vm[1] + '?dnt=1&title=0&byline=0&portrait=0" title="Your 90-Day Roadmap, explained" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
     else if (src) {
-      v.innerHTML = '<video controls playsinline preload="metadata"' + (poster ? ' poster="' + esc(poster) + '"' : '') + '><source src="' + esc(src) + '" type="video/mp4"></video>';
-      v.querySelector('video').addEventListener('play', function () { track('roadmap-vsl-play'); }, { once: true });
+      // Same behaviour as the 2% Challenge VSL: starts muted when half of it is on screen (captions are burned in),
+      // pauses when scrolled away, and "Tap for sound" restarts it from the top with sound and controls.
+      v.innerHTML = '<video src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') + ' preload="metadata" playsinline controlslist="nodownload noplaybackrate" disablepictureinpicture aria-label="Your 90-Day Roadmap, explained"></video>' +
+        '<button class="vsl-btn" type="button" aria-label="Play video"><span class="vsl-play" aria-hidden="true"></span></button>' +
+        '<button class="vsl-snd" type="button" aria-label="Play with sound"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>Tap for sound</button>';
+      var vid = v.querySelector('video'), io = null, user = false, played = false;
+      function start() {
+        user = true; if (io) io.disconnect();
+        v.classList.remove('auto'); v.classList.add('on');
+        vid.muted = false; vid.currentTime = 0; vid.controls = true;
+        var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+        if (!played) { played = true; track('roadmap-vsl-play'); }
+      }
+      v.querySelector('.vsl-btn').addEventListener('click', start);
+      v.querySelector('.vsl-snd').addEventListener('click', start);
+      vid.addEventListener('click', function () { if (v.classList.contains('auto')) start(); });
+      vid.addEventListener('ended', function () { v.classList.remove('on', 'auto'); vid.controls = false; vid.currentTime = 0; vid.load(); if (user) track('roadmap-vsl-finished'); });
+      var calm = REDUCED || (navigator.connection && navigator.connection.saveData);
+      if (!calm && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (user) return;
+            if (e.isIntersecting) { vid.muted = true; vid.setAttribute('muted', ''); var pr = vid.play(); if (pr && pr.then) pr.then(function () { if (!user) v.classList.add('auto'); }).catch(function () {}); }
+            else if (v.classList.contains('auto')) vid.pause();
+          });
+        }, { threshold: .5 });
+        io.observe(v);
+      }
     } else {
       v.classList.add('stand-in');
       v.innerHTML = (poster ? '<img src="' + esc(poster) + '" alt="">' : '') + '<span class="vsl-play" aria-hidden="true"></span><p class="vsl-cap">How your roadmap works<small>Video coming soon</small></p>';
@@ -809,6 +849,7 @@
   // ---------- Start ----------
   function init() {
     setupVsl();
+    var ir = $('intro-reviews'); if (ir) { ir.innerHTML = reviewsHtml(); var sec = ir.querySelector('.rv'); if (sec) sec.classList.add('in'); }
     $('start').addEventListener('click', function () { track('roadmap-start'); answers = {}; step = 0; show('quiz'); renderQuestion(); });
     $('back').addEventListener('click', goBack);
     $('lead').addEventListener('submit', onSubmit);
