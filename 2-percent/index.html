@@ -291,6 +291,7 @@ footer{color:rgba(243,242,240,.55)}
 .rgrid .main p{font-size:clamp(28px,3.4vw,40px);line-height:1.2;max-width:900px}
 .rgrid cite{display:block;margin-top:14px;font-style:normal;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper)}
 .reviews .note{margin-top:22px}
+.rgrid.two{grid-template-columns:repeat(2,1fr)}
 @media (max-width:860px){
 .podium{grid-template-columns:repeat(3,minmax(0,1fr))}
 .podium>div{padding:24px 12px 26px}
@@ -298,7 +299,7 @@ footer{color:rgba(243,242,240,.55)}
 .podium p{font-size:14px}.podium b{font-size:15px}
 .podium .best{grid-column:1/-1;border-left:0;border-top:1px solid rgba(192,138,120,.35);padding:26px 16px}
 .best .place{font-size:34px}
-.rgrid{grid-template-columns:1fr}
+.rgrid,.rgrid.two{grid-template-columns:1fr}
 .rgrid blockquote+blockquote{padding-left:0;border-left:0;border-top:1px solid rgba(192,138,120,.28)}
 .prize,.reviews{padding:72px 0}.vsl{padding-bottom:64px}
 }
@@ -440,15 +441,14 @@ fbq('track','PageView');
 </div>
 </section>
 
-<section class="reviews" data-preview hidden>
+<section class="reviews">
 <div class="wrap">
 <p class="kicker">In their words</p>
 <h2 style="margin-top:14px">What women say about <em>training with me.</em></h2>
-<div class="rgrid">
-<blockquote class="main"><p>&ldquo;[Your fully coached client's quote, in her own words, with permission.]&rdquo;</p><cite>[First name] · [What she worked on]</cite></blockquote>
-<blockquote><p>&ldquo;[Client quote or 15-second selfie video]&rdquo;</p><cite>[First name]</cite></blockquote>
-<blockquote><p>&ldquo;[Client quote or 15-second selfie video]&rdquo;</p><cite>[First name]</cite></blockquote>
-<blockquote><p>&ldquo;[Client quote or 15-second selfie video]&rdquo;</p><cite>[First name]</cite></blockquote>
+<div class="rgrid two">
+<blockquote class="main"><p>&ldquo;Enjoy her attention to detail especially considering my old injury. She offered workout modifications and checked in regularly. &hellip; I&rsquo;ve lost 10lbs so far. &hellip; I miss sometimes and she encourages me to keep going and just pick up where I left off.&rdquo;</p><cite>&#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;Client review</cite></blockquote>
+<blockquote><p>&ldquo;I have had trainers in the past but none as devoted as Priscilla. She has been more than a trainer, the time she takes to educate, provide detail tutorials, precise meal planning and her weekly check ins creates a phenomenal experience that fits into my schedule as I choose. &hellip; If you&rsquo;re ready to lock in and start your journey to a healthier you, no matter what level your at, Priscilla is where it&rsquo;s at!!!&rdquo;</p><cite>&#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;Client review</cite></blockquote>
+<blockquote><p>&ldquo;She developed a personalized fitness plan tailored to my goals, lifestyle, and fitness level, making it both challenging and realistic to maintain. &hellip; She meets people where they are while encouraging them to become the best versions of themselves.&rdquo;</p><cite>&#9733;&#9733;&#9733;&#9733;&#9733; &nbsp;Client and host of The Reset 2026</cite></blockquote>
 </div>
 <p class="note">This is the founding class of the 2% Challenge. These words are from women I've coached one on one.</p>
 </div>
