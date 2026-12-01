@@ -85,6 +85,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .hero{padding:64px 0 56px}.next,.share{padding:64px 0}
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4554575688125651');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4554575688125651&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -199,6 +207,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer><div class="wrap"><span>&copy; Reform Athletics LLC</span><span><em style="font-size:17px">Every Rep. Every Choice. Reformed.</em></span><a href="/">reformathletics.net</a></div></footer>
 
 <script>
+(function(){
+ if(/[?&]preview\b/.test(location.search)||!window.fbq)return;
+ try{if(sessionStorage.getItem('ra2pct_purchase'))return;sessionStorage.setItem('ra2pct_purchase','1');}catch(e){}
+ var early=Date.now()<Date.parse('2026-12-16T05:59:59Z');
+ fbq('track','Purchase',{value:early?67:97,currency:'USD'});
+})();
 (function(){
 if(/[?&]preview\b/.test(location.search)){document.querySelectorAll('[data-preview]').forEach(function(e){e.hidden=false;});}
 var url='https://reformathletics.net/2-percent/';

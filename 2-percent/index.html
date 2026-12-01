@@ -292,6 +292,14 @@ footer{color:rgba(243,242,240,.55)}
 
 @media (prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4554575688125651');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4554575688125651&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -546,6 +554,7 @@ footer{color:rgba(243,242,240,.55)}
 (function(){
 var LINK='https://buy.stripe.com/fZubJ2dWjfiqdHM5kaebu0S', PROMO='EARLYBIRD27';
 var EARLY=Date.parse('2026-12-16T05:59:59Z'), CLOSE=Date.parse('2027-01-04T05:59:59Z');
+var AD=(new URLSearchParams(location.search).get('utm_content')||'').replace(/[^A-Za-z0-9_-]+/g,'_').slice(0,190);
 function set(k,v){document.querySelectorAll('[data-b="'+k+'"]').forEach(function(e){e.textContent=v;});}
 function pad(n){return String(n).padStart(2,'0');}
 function tick(){
@@ -559,9 +568,11 @@ function tick(){
  set('finalNote',early?'Early bird ends Dec 15 · 40 spots':'Doors close Sun Jan 3 · 40 spots');
  document.querySelectorAll('.early-only').forEach(function(e){e.style.display=early?'':'none';});
  var href=early?LINK+'?prefilled_promo_code='+encodeURIComponent(PROMO):LINK;
+ if(AD){href+=(href.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(AD);}
  document.querySelectorAll('[data-checkout]').forEach(function(a){a.href=href;});
 }
 tick(); setInterval(tick,30000);
+document.querySelectorAll('[data-checkout]').forEach(function(a){a.addEventListener('click',function(){if(window.fbq){fbq('track','InitiateCheckout',{value:Date.now()<EARLY?67:97,currency:'USD'});}});});
 if(/[?&]preview\b/.test(location.search)){document.querySelectorAll('[data-preview]').forEach(function(e){e.hidden=false;});}
 })();
 (function(){var w=document.getElementById('vsl');if(!w)return;var v=w.querySelector('video'),b=w.querySelector('button');b.addEventListener('click',function(){w.classList.add('on');v.controls=true;v.play();});v.addEventListener('ended',function(){w.classList.remove('on');v.controls=false;v.currentTime=0;v.load();});})();
