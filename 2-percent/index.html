@@ -557,7 +557,9 @@ var EARLY=Date.parse('2026-12-16T05:59:59Z'), CLOSE=Date.parse('2027-01-04T05:59
 var AD=(new URLSearchParams(location.search).get('utm_content')||'').replace(/[^A-Za-z0-9_-]+/g,'_').slice(0,190);
 function set(k,v){document.querySelectorAll('[data-b="'+k+'"]').forEach(function(e){e.textContent=v;});}
 function pad(n){return String(n).padStart(2,'0');}
+var FULL=false, WAIT='https://coach.reformathletics.net/2percent/waitlist?src=site';
 function tick(){
+ if(FULL){return full();}
  var now=Date.now(), early=now<EARLY;
  var target=early?EARLY:CLOSE, label=early?'Early bird ends in':(now<CLOSE?'Doors close in':'Enrollment closed');
  var ms=Math.max(0,target-now), d=Math.floor(ms/864e5); ms-=d*864e5; var h=Math.floor(ms/36e5); ms-=h*36e5; var m=Math.floor(ms/6e4);
@@ -571,7 +573,19 @@ function tick(){
  if(AD){href+=(href.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(AD);}
  document.querySelectorAll('[data-checkout]').forEach(function(a){a.href=href;});
 }
-tick(); setInterval(tick,30000);
+// When the founding class is full (or doors have closed), every button goes to the waitlist instead of Stripe.
+function full(){
+ set('heroNote','The founding class is full · Join the waitlist for the next open spot');
+ set('offerLabel','Founding class · Full');
+ set('finalNote','Full · If a spot opens before Jan 11, the waitlist gets it first');
+ set('countLabel','Spots open only if someone drops'); set('countText','');
+ document.querySelectorAll('.early-only').forEach(function(e){e.style.display='none';});
+ document.querySelectorAll('[data-checkout]').forEach(function(a){a.href=WAIT; if(!a.dataset.w){a.dataset.w=1; a.innerHTML='Join the waitlist <span class="ar" aria-hidden="true">&rarr;</span>';}});
+ document.querySelectorAll('.price b[data-b="price"]').forEach(function(e){e.textContent='Full';});
+ document.querySelectorAll('.when').forEach(function(e){e.textContent='Founding class · Full';});
+}
+function check(){fetch('https://coach.reformathletics.net/api/2percent',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(d&&(d.status==='sold_out'||d.status==='closed')){FULL=true;full();}}).catch(function(){});}
+tick(); setInterval(tick,30000); check(); setInterval(check,60000);
 document.querySelectorAll('[data-checkout]').forEach(function(a){a.addEventListener('click',function(){if(window.fbq){fbq('track','InitiateCheckout',{value:Date.now()<EARLY?67:97,currency:'USD'});}});});
 if(/[?&]preview\b/.test(location.search)){document.querySelectorAll('[data-preview]').forEach(function(e){e.hidden=false;});}
 })();
