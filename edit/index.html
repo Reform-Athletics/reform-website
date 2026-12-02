@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Edit · Reform Athletics</title>
+<meta name="description" content="Join The Edit, Priscilla Claude's insider letter from Reform Athletics. Every other Sunday, plus first access to the Reform Athletics app.">
+<meta property="og:title" content="Join The Edit · Reform Athletics">
+<meta property="og:description" content="An insider letter from Priscilla Claude, every other Sunday. Plus first access to the Reform Athletics app.">
+<meta name="theme-color" content="#1a1a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0b0c; --charcoal:#1a1a1c; --rose:#c08a78; --rose-deep:#9c7463; --ivory:#f3f2f0;
+    --muted:#b9b4ae; --line:rgba(192,138,120,.28);
+    --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+    --sans:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--black);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--rose)}
+  .page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 16px}
+  .card{width:100%;max-width:520px;background:var(--charcoal);border:1px solid var(--line);padding:48px 40px 40px;text-align:center;position:relative}
+  .card::before{content:"";position:absolute;inset:10px;border:1px solid rgba(192,138,120,.12);pointer-events:none}
+  .logo{width:120px;height:auto;display:block;margin:0 auto 8px}
+  h1{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(56px,14vw,76px);line-height:1;margin:6px 0 14px}
+  .rule{width:48px;height:1px;background:var(--rose);margin:0 auto 16px}
+  .kicker{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin:0 0 26px}
+  .lede{font-family:var(--serif);font-size:23px;line-height:1.35;margin:0 0 26px}
+  .lede em{color:var(--rose)}
+  ul.perks{list-style:none;padding:0;margin:0 0 30px;text-align:left;border-top:1px solid var(--line)}
+  ul.perks li{display:flex;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:#d6d2cd}
+  ul.perks li span{font-family:var(--serif);font-size:22px;color:var(--rose);min-width:18px}
+  form{display:flex;flex-direction:column;gap:12px;text-align:left}
+  label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .field{display:flex;flex-direction:column;gap:6px}
+  input[type=text],input[type=email]{width:100%;background:var(--black);border:1px solid rgba(243,242,240,.18);color:var(--ivory);font-family:var(--sans);font-size:16px;padding:14px 16px;outline:none;border-radius:0;transition:border-color .2s}
+  input:focus{border-color:var(--rose)}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  button{margin-top:8px;min-height:52px;background:var(--rose);color:var(--black);border:0;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+  button:hover{background:#d39e8b}
+  button:disabled{opacity:.6;cursor:default}
+  .fine{font-size:12px;line-height:1.6;color:var(--muted);text-align:center;margin:14px 0 0}
+  .thanks{display:none}
+  .thanks h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1;margin:8px 0 14px}
+  .thanks h2 em{color:var(--rose)}
+  .thanks p{font-size:15px;line-height:1.7;color:#d6d2cd;margin:0 0 14px}
+  .done .signup{display:none}
+  .done .thanks{display:block}
+  .err{display:none;font-size:13px;color:#e3a99a;text-align:center}
+  footer{margin-top:30px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ivory)}
+  footer small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-top:8px}
+  @media (max-width:480px){.card{padding:40px 22px 32px}.lede{font-size:21px}}
+
+  /* ---- split layout + issue stack ---- */
+  body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 20% 30%,rgba(192,138,120,.16),transparent 70%),radial-gradient(35% 30% at 85% 75%,rgba(156,116,99,.12),transparent 70%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+  @keyframes drift{to{transform:translate(4%,-3%) scale(1.06)}}
+  .page{position:relative;z-index:1}
+  .wrap{width:100%;max-width:1060px;display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+  .showcase{text-align:center;padding:8px 0 0}
+  .showcase .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin:0 0 6px}
+  .showcase .tag{font-family:var(--serif);font-style:italic;font-size:26px;margin:0 0 6px}
+  .stack{position:relative;height:330px;max-width:420px;margin:0 auto}
+  .issue{position:absolute;left:50%;top:18px;width:170px;margin-left:-85px;background:var(--ivory);color:var(--black);box-shadow:0 22px 40px rgba(0,0,0,.55),0 0 0 1px rgba(192,138,120,.35);overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1);text-align:left}
+  .issue .strip{background:#1a1a1c;color:var(--rose);font-size:7px;letter-spacing:.2em;text-transform:uppercase;padding:6px 9px;border-bottom:1px solid #4a3a35}
+  .issue .mast{background:#1a1a1c;text-align:center;padding:8px 0 9px}
+  .issue .mast b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:26px;color:var(--ivory);line-height:1}
+  .issue .hero{display:block;width:100%;aspect-ratio:640/500;object-fit:cover;background:#1a1a1c}
+  .issue .body{padding:9px 10px 12px}
+  .issue .body i{display:block;font-family:var(--serif);font-size:13px;line-height:1.15;margin-bottom:6px}
+  .issue .body s{display:block;height:4px;background:#d9d6d2;margin:4px 0;text-decoration:none}
+  .issue .body s:nth-child(3){width:80%}.issue .body s:nth-child(4){width:60%}
+  .i1{transform:rotate(-11deg) translate(-118px,26px);z-index:1;animation:f1 7s ease-in-out infinite}
+  .i2{transform:rotate(-3deg) translate(-36px,6px);z-index:2;animation:f2 8s ease-in-out infinite}
+  .i3{transform:rotate(5deg) translate(44px,10px);z-index:3;animation:f3 7.5s ease-in-out infinite}
+  .i4{transform:rotate(13deg) translate(122px,34px);z-index:4;animation:f4 9s ease-in-out infinite}
+  @keyframes f1{50%{transform:rotate(-12deg) translate(-122px,16px)}}
+  @keyframes f2{50%{transform:rotate(-2deg) translate(-36px,-6px)}}
+  @keyframes f3{50%{transform:rotate(6deg) translate(46px,-2px)}}
+  @keyframes f4{50%{transform:rotate(14deg) translate(126px,22px)}}
+  .stack:hover .issue{animation-play-state:paused}
+  .issue:hover{z-index:9;transform:rotate(0) translate(var(--hx,0),-18px) scale(1.06)!important}
+  .i1{--hx:-118px}.i2{--hx:-36px}.i3{--hx:44px}.i4{--hx:122px}
+  .issue.next{background:#1a1a1c;color:var(--ivory);border:1px dashed rgba(192,138,120,.6);box-shadow:0 22px 40px rgba(0,0,0,.55)}
+  .issue.next .inner{aspect-ratio:170/250;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+  .issue.next em{font-family:var(--serif);font-size:30px;color:var(--rose);line-height:1}
+  .issue.next span{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .badge{position:absolute;right:6%;top:0;z-index:10;width:84px;height:84px;border-radius:50%;background:var(--rose);color:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;line-height:1.3;transform:rotate(12deg);box-shadow:0 10px 24px rgba(0,0,0,.45);animation:spin 14s linear infinite}
+  .badge b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:20px;letter-spacing:0;text-transform:none}
+  @keyframes spin{50%{transform:rotate(-6deg) scale(1.05)}}
+  @media (min-width:900px){.wrap{grid-template-columns:1.1fr 1fr;gap:56px}.stack{height:420px;max-width:none}.issue{width:200px;margin-left:-100px}.showcase .tag{font-size:32px}}
+  @media (max-width:420px){.stack{height:280px;transform:scale(.82);transform-origin:top center;margin-bottom:-20px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  button.issue{padding:0;border:0;font:inherit;cursor:pointer;text-transform:none;letter-spacing:normal;background:var(--ivory);min-height:0;margin-top:0;color:var(--black)}
+  button.issue:hover{background:var(--ivory)}
+  a.issue{text-decoration:none;display:block;cursor:pointer}
+  .issue .read{position:absolute;left:0;right:0;bottom:0;background:rgba(11,11,12,.88);color:var(--rose);font-size:9px;letter-spacing:.22em;text-transform:uppercase;padding:9px 0;text-align:center;transform:translateY(100%);transition:transform .35s}
+  .issue:hover .read,.issue:focus-visible .read{transform:none}
+  .issue:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .past{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+  .past button{background:none;border:1px solid var(--line);color:var(--ivory);font-family:var(--sans);font-size:11px;letter-spacing:.14em;padding:9px 13px;margin:4px 3px 0;cursor:pointer;min-height:36px;transition:border-color .2s,color .2s}
+  .past button:hover{border-color:var(--rose);color:var(--rose)}
+  dialog#reader{padding:0;border:1px solid var(--line);background:var(--charcoal);color:var(--ivory);width:min(720px,96vw);height:min(88vh,1000px);max-height:none;display:none;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  dialog#reader[open]{display:flex;animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+  dialog#reader::backdrop{background:rgba(5,5,6,.78);backdrop-filter:blur(3px)}
+  .rbar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 18px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+  .x{background:none;border:0;color:var(--ivory);font-size:28px;line-height:1;width:44px;height:44px;cursor:pointer}
+  #rframe{flex:1;width:100%;border:0;background:#0b0b0c}
+  .rfoot{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line)}
+  .rfoot p{margin:0;font-family:var(--serif);font-style:italic;font-size:18px}
+  .rfoot a{background:var(--rose);color:var(--black);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;padding:13px 18px;white-space:nowrap}
+  @media (max-width:560px){dialog#reader{width:100vw;height:100dvh;max-width:100vw;border:0}.rfoot p{font-size:15px}}
+
+  .lede{margin-bottom:22px}
+  ul.perks.after{margin:28px 0 0}
+  @media (max-width:899px){.wrap{display:flex;flex-direction:column}.wrap>.card{order:1}.wrap>.showcase{order:2;padding-top:12px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="wrap">
+  <section class="showcase" aria-label="Past issues of The Edit">
+    <p class="eyebrow">Every other Sunday</p>
+    <p class="tag">Here's what lands in your inbox.</p>
+    <div class="stack">
+      <button type="button" class="issue i1" data-src="/edit/issues/issue-01.html" aria-label="Read Issue 01: Welcome to the inside"><div class="strip">Issue 01 · Welcome</div><div class="mast"><b>The Edit</b></div><img class="hero" src="https://news.reformathletics.net/uploads/edit01_hero_1.png" alt=""><div class="body"><i>Welcome to the inside.</i><s></s><s></s><s></s></div><span class="read">Read it &rarr;</span></button>
+      <button type="button" class="issue i2" data-src="/edit/issues/issue-02.html" aria-label="Read Issue 02: The minimum that saves your week"><div class="strip">Issue 02 · The Minimum</div><div class="mast"><b>The Edit</b></div><img class="hero" src="https://news.reformathletics.net/uploads/edit02_hero.png" alt=""><div class="body"><i>The minimum that saves your week.</i><s></s><s></s><s></s></div><span class="read">Read it &rarr;</span></button>
+      <button type="button" class="issue i3" data-src="/edit/issues/issue-03-04.html" aria-label="Read Issue 03 + 04: You didn't lose yourself"><div class="strip">Issue 03 + 04</div><div class="mast"><b>The Edit</b></div><img class="hero" src="https://news.reformathletics.net/uploads/edit04_hero.png" alt=""><div class="body"><i>You didn't lose yourself.</i><s></s><s></s><s></s></div><span class="read">Read it &rarr;</span></button>
+      <a href="#form" class="issue next i4" aria-label="Sign up for the next issue"><div class="inner"><em>Yours</em><span>Next issue<br>Sunday morning</span></div></a>
+      <div class="badge"><b>Free</b>every other<br>Sunday</div>
+    </div>
+    <p class="past">Read a past issue:
+      <button type="button" data-src="/edit/issues/issue-01.html">01</button>
+      <button type="button" data-src="/edit/issues/issue-02.html">02</button>
+      <button type="button" data-src="/edit/issues/issue-03-04.html">03 + 04</button>
+    </p>
+  </section>
+  <div class="card" id="card">
+    <img class="logo" src="https://news.reformathletics.net/uploads/edit01_monogram_1.png" alt="Reform Athletics">
+    <h1>The Edit</h1>
+    <div class="rule"></div>
+    <p class="kicker">An insider letter from Priscilla Claude</p>
+
+    <div class="signup">
+      <p class="lede">One short letter every other Sunday. <em>No spam, no hard sell.</em> Just the good stuff, and you hear it first.</p>
+
+      <form id="form" method="post" action="https://news.reformathletics.net/subscription/form">
+        <input type="hidden" name="l" value="129f25a5-d236-443b-a909-936ea6cd9bb3">
+        <div class="hp" aria-hidden="true"><label for="nonce">Leave blank</label><input type="text" id="nonce" name="nonce" tabindex="-1" autocomplete="off"></div>
+        <div class="field">
+          <label for="name">First name</label>
+          <input type="text" id="name" name="name" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <button type="submit" id="btn">Join The Edit</button>
+        <p class="err" id="err">Something went wrong. Please try again, or email support@reformathletics.net.</p>
+      </form>
+      <p class="fine">You'll also join the Reform Athletics app waitlist. Unsubscribe anytime with one click.</p>
+      <ul class="perks after">
+        <li><span>1</span><div>Training and nutrition tips you can use that week</div></li>
+        <li><span>2</span><div>New episodes of my podcast, <i>A Standard of Her Own</i></div></li>
+        <li><span>3</span><div>First access to the Reform Athletics app, plus founding pricing</div></li>
+        <li><span>4</span><div>First dibs on new programs and challenges before they go public</div></li>
+      </ul>
+    </div>
+
+    <div class="thanks" role="status" aria-live="polite">
+      <h2>You're <em>in.</em></h2>
+      <p>Check your inbox for a confirmation email from me, and tap the link inside so The Edit can reach you. (Can't find it? Check your spam or Promotions tab.)</p>
+      <p>Your first letter lands on a Sunday morning. Until then, catch up on the podcast on <a href="https://www.youtube.com/@reform_athletics">YouTube</a>.</p>
+    </div>
+
+    <footer>Every Rep. Every Choice. Reformed.<small><a href="https://reformathletics.net" style="text-decoration:none">reformathletics.net</a></small></footer>
+  </div>
+  </div>
+</main>
+<dialog id="reader" aria-label="Past issue of The Edit">
+  <div class="rbar"><span>The Edit · Past issue</span><button type="button" class="x" id="rclose" aria-label="Close">&times;</button></div>
+  <iframe id="rframe" title="Past issue of The Edit"></iframe>
+  <div class="rfoot"><p>Like what you see? The next one lands on Sunday.</p><a href="#form" id="rjoin">Join The Edit</a></div>
+</dialog>
+
+<script>
+(function(){
+  var form=document.getElementById('form'), btn=document.getElementById('btn'), err=document.getElementById('err');
+  form.addEventListener('submit', function(e){
+    if(!window.fetch || !window.URLSearchParams) return; // fall back to a normal form post
+    e.preventDefault();
+    if(document.getElementById('nonce').value) return;
+    btn.disabled=true; btn.textContent='Joining…'; err.style.display='none';
+    var body=new URLSearchParams(new FormData(form));
+    fetch(form.action,{method:'POST',mode:'no-cors',body:body})
+      .then(function(){ document.getElementById('card').classList.add('done'); window.scrollTo(0,0); })
+      .catch(function(){ err.style.display='block'; btn.disabled=false; btn.textContent='Join The Edit'; });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var d=document.getElementById('reader'), f=document.getElementById('rframe');
+  function open(src){ f.src=src; if(d.showModal){d.showModal();} else {window.location=src;} }
+  function close(){ d.close(); f.src='about:blank'; }
+  document.querySelectorAll('[data-src]').forEach(function(b){ b.addEventListener('click',function(){ open(b.getAttribute('data-src')); }); });
+  document.getElementById('rclose').addEventListener('click',close);
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+  document.getElementById('rjoin').addEventListener('click',function(e){ e.preventDefault(); close(); var n=document.getElementById('name'); n.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){n.focus({preventScroll:true});},450); });
+  document.querySelector('a.issue.next').addEventListener('click',function(e){ e.preventDefault(); var n=document.getElementById('name'); n.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){n.focus({preventScroll:true});},450); });
+})();
+</script>
+</body>
+</html>
