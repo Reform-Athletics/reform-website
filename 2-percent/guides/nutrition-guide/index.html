@@ -42,6 +42,9 @@ blockquote p{margin:0}
 table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;border-top:3px solid var(--copper)}
 th{background:#faf7f5;text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--copper-d);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
 td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.blank{display:inline-block;width:2.4em;border-bottom:1px solid #8a8580;vertical-align:baseline}
+.write{display:block;margin:2px 0 14px}.write i{display:block;height:32px;border-bottom:1px solid #c9bfb7}
+td.wcell .write{margin:0}
 .foot{max-width:780px;margin:0 auto;padding:26px 24px 48px;text-align:center;font-size:12px;line-height:1.7;color:#8a8580}
 @media (max-width:640px){.hero h1{font-size:36px}.wrap{padding:28px 20px 36px}h2{font-size:28px}table{font-size:13.5px}th,td{padding:8px}}
 @media print{
@@ -58,6 +61,9 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   .tbl{overflow:visible}
   a{color:inherit;text-decoration:none}
   .foot{padding:18px 0 0}
+  .mw h2:not(:first-child){break-before:page}
+  .write{break-inside:avoid}.write i{height:.36in;border-bottom:.75pt solid #a99d94}
+  li:has(.write){break-inside:avoid}p.wq,p:has(+ul),p:has(+ol),p:has(+.tbl){break-after:avoid}
 }
 </style>
 </head>
@@ -134,6 +140,7 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <th>Food</th>
 <th>Serving</th>
 <th>Protein (approx.)</th>
+<th>Calories (approx.)</th>
 </tr>
 </thead>
 <tbody>
@@ -141,61 +148,73 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <td>Chicken breast, cooked</td>
 <td>4 oz (palm-sized)</td>
 <td>35 g</td>
+<td>185</td>
 </tr>
 <tr>
 <td>Lean ground turkey, cooked</td>
 <td>4 oz</td>
 <td>22–28 g</td>
+<td>170–220</td>
 </tr>
 <tr>
 <td>Salmon, cooked</td>
 <td>4 oz</td>
 <td>23–25 g</td>
+<td>200–235</td>
 </tr>
 <tr>
 <td>Shrimp, cooked</td>
 <td>4 oz</td>
 <td>24 g</td>
+<td>110</td>
 </tr>
 <tr>
 <td>Canned tuna or chicken, drained</td>
 <td>1 can</td>
 <td>20–25 g</td>
+<td>100–140</td>
 </tr>
 <tr>
 <td>Plain Greek yogurt (nonfat)</td>
 <td>1 cup</td>
 <td>20–23 g</td>
+<td>130</td>
 </tr>
 <tr>
 <td>Protein powder</td>
 <td>1 scoop</td>
 <td>20–25 g</td>
+<td>100–130</td>
 </tr>
 <tr>
 <td>Firm tofu</td>
 <td>½ block (about 7 oz)</td>
 <td>18–20 g</td>
+<td>170</td>
 </tr>
 <tr>
 <td>Lentils or black beans, cooked</td>
 <td>1 cup</td>
 <td>15–18 g</td>
+<td>225</td>
 </tr>
 <tr>
 <td>Egg whites</td>
 <td>½ cup</td>
 <td>13 g</td>
+<td>60</td>
 </tr>
 <tr>
 <td>Cottage cheese</td>
 <td>½ cup</td>
 <td>12–14 g</td>
+<td>90–110</td>
 </tr>
 <tr>
 <td>Eggs</td>
 <td>2 large</td>
 <td>12 g</td>
+<td>145</td>
 </tr>
 </tbody>
 </table></div>
@@ -230,12 +249,12 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <p><strong>Make snacks work for you:</strong> pair a protein with a fiber (fruit or veggies). That combination keeps you full until your next meal instead of sending you back to the pantry.</p>
 <p><strong>Snack pairings</strong></p>
 <ul>
-<li>Apple + string cheese</li>
-<li>Greek yogurt + berries</li>
-<li>Cottage cheese + cucumber</li>
-<li>Hard-boiled eggs + cherry tomatoes</li>
-<li>Jerky + a clementine</li>
-<li>Protein shake + a banana</li>
+<li>Apple + string cheese (about 175 calories)</li>
+<li>Single-serve plain Greek yogurt + ½ cup berries (about 130)</li>
+<li>½ cup cottage cheese + cucumber (about 100)</li>
+<li>2 hard-boiled eggs + cherry tomatoes (about 170)</li>
+<li>1 oz jerky + a clementine (about 115)</li>
+<li>Protein shake with water + a banana (about 225)</li>
 </ul>
 <p><strong>The 30-second label check</strong></p>
 <ol>
@@ -302,24 +321,34 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr>
 <th>Meal</th>
 <th>What it looks like</th>
+<th>Calories (approx.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Breakfast</td>
 <td>Greek yogurt bowl with berries, a spoon of nut butter and a sprinkle of oats</td>
+<td>300</td>
 </tr>
 <tr>
 <td>Lunch</td>
 <td>Big salad with grilled chicken, cherry tomatoes, cucumber, a little cheese and vinaigrette</td>
+<td>370</td>
 </tr>
 <tr>
 <td>Snack</td>
 <td>Apple and string cheese</td>
+<td>175</td>
 </tr>
 <tr>
 <td>Dinner</td>
 <td>Sheet-pan salmon with roasted broccoli and a fist of rice</td>
+<td>490</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about 1,335</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -329,24 +358,34 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr>
 <th>Meal</th>
 <th>What it looks like</th>
+<th>Calories (approx.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Breakfast</td>
 <td>2 eggs plus egg whites scrambled with spinach, whole-grain toast</td>
+<td>305</td>
 </tr>
 <tr>
 <td>Lunch</td>
 <td>Turkey and veggie wrap, carrots or bell pepper strips</td>
+<td>290</td>
 </tr>
 <tr>
 <td>Snack</td>
 <td>Protein shake and a banana</td>
+<td>225</td>
 </tr>
 <tr>
 <td>Dinner</td>
 <td>Turkey taco bowl: lean ground turkey, peppers and onions, black beans, salsa, a little avocado</td>
+<td>430</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about 1,250</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -356,27 +395,38 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <tr>
 <th>Meal</th>
 <th>What it looks like</th>
+<th>Calories (approx.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Breakfast</td>
 <td>Protein oats made the night before</td>
+<td>300</td>
 </tr>
 <tr>
 <td>Lunch</td>
 <td>Rotisserie chicken from the store, a bagged salad kit, sparkling water</td>
+<td>400</td>
 </tr>
 <tr>
 <td>Snack</td>
 <td>Jerky and a clementine</td>
+<td>115</td>
 </tr>
 <tr>
 <td>Dinner</td>
 <td>Order out: grilled protein, double veggies, one side you really want</td>
+<td>500–700</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about 1,300–1,500</strong></td>
 </tr>
 </tbody>
 </table></div>
+<p><em>Calories are estimates. Brands, portions and cooking oil change the numbers. Need more? Add a second palm of protein or a fist of carbs, or use the meal plans below.</em></p>
 <h2>Meal plans by calorie range</h2>
 <p>The 2% Plate works without counting anything. If you'd like more structure, these four templates show you what a full day looks like at your calorie range. Each has the same shape: protein at every meal, plenty of veggies, smart carbs and a little fat. Only the portions change.</p>
 <h3>Step 1: Choose your range</h3>

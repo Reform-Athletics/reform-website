@@ -42,6 +42,9 @@ blockquote p{margin:0}
 table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5;border-top:3px solid var(--copper)}
 th{background:#faf7f5;text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--copper-d);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line)}
 td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.blank{display:inline-block;width:2.4em;border-bottom:1px solid #8a8580;vertical-align:baseline}
+.write{display:block;margin:2px 0 14px}.write i{display:block;height:32px;border-bottom:1px solid #c9bfb7}
+td.wcell .write{margin:0}
 .foot{max-width:780px;margin:0 auto;padding:26px 24px 48px;text-align:center;font-size:12px;line-height:1.7;color:#8a8580}
 @media (max-width:640px){.hero h1{font-size:36px}.wrap{padding:28px 20px 36px}h2{font-size:28px}table{font-size:13.5px}th,td{padding:8px}}
 @media print{
@@ -58,6 +61,9 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
   .tbl{overflow:visible}
   a{color:inherit;text-decoration:none}
   .foot{padding:18px 0 0}
+  .mw h2:not(:first-child){break-before:page}
+  .write{break-inside:avoid}.write i{height:.36in;border-bottom:.75pt solid #a99d94}
+  li:has(.write){break-inside:avoid}p.wq,p:has(+ul),p:has(+ol),p:has(+.tbl){break-after:avoid}
 }
 </style>
 </head>
@@ -69,7 +75,7 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <p class="sub">A New Year 2% Challenge bonus</p>
 <div class="actions"><a class="btn fill" href="/2-percent/guides/mindset-workbook.pdf" download>Download PDF</a><button class="btn" onclick="window.print()">Print</button></div>
 </div></section>
-<main class="wrap">
+<main class="wrap mw">
 <h2>Welcome</h2>
 <p>Your workouts train your body. This workbook trains the part of you that decides whether you show up.</p>
 <p>Most women don't quit because the plan is too hard. They quit because of the story in their head: <em>I already messed up today. I'm not a gym person. I'll start again Monday.</em> Over the next 7 weeks we're going to rewrite that story, 2% at a time.</p>
@@ -88,40 +94,40 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <p>A surface-level why ("I want to lose weight") fades by Week 2. A deep why ("I want to keep up with my kids without getting winded") pulls you through the hard days. Keep asking <em>why does that matter?</em> until you hit something you can feel.</p>
 <p><strong>Exercise: The 3 whys</strong></p>
 <ol>
-<li>I want to: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>Why does that matter to me? <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>And why does <em>that</em> matter? <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
+<li>I want to: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>Why does that matter to me? <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>And why does <em>that</em> matter? <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
 </ol>
-<p><strong>My 7-week goal is</strong> <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em> <strong>because</strong> </em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>.</p>
+<p class="wq"><strong>My 7-week goal is</strong> <span class="blank"></span> <strong>because</strong> <span class="blank"></span>.</p><span class="write"><i></i><i></i><i></i></span>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> Why now? What made this the moment?</li>
-<li><strong>Day 2:</strong> My 7-week goal is <strong><em>, and I'll know I got there when </em></strong>.</li>
-<li><strong>Day 3:</strong> What has stopped me in the past?</li>
-<li><strong>Day 4:</strong> What will be different this time?</li>
-<li><strong>Day 5:</strong> Who am I doing this for? (Put yourself on the list.)</li>
-<li><strong>Day 6:</strong> What's one thing I'll set up today to make Week 1 easier?</li>
-<li><strong>Day 7:</strong> Write a short note to the woman finishing this challenge on Feb 21.</li>
+<li><strong>Day 1:</strong> Why now? What made this the moment?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> My 7-week goal is <span class="blank"></span>, and I'll know I got there when <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> What has stopped me in the past?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> What will be different this time?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> Who am I doing this for? (Put yourself on the list.)<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> What's one thing I'll set up today to make Week 1 easier?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> Write a short note to the woman finishing this challenge on Feb 21.<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> How ready do I feel, 1–10? What would make it one point higher?</p>
+<p class="wq"><strong>Weekly check-in:</strong> How ready do I feel, 1–10? What would make it one point higher?</p><span class="write"><i></i><i></i><i></i></span>
 <h2>Week 1: Show up</h2>
 <p><strong>Theme:</strong> Identity first, results second.</p>
 <p>Every time you show up, you cast a vote for the woman you're becoming. You don't need a perfect week. You need proof. Five workouts that feel "meh" beat one perfect workout followed by four skipped days.</p>
 <p><strong>Exercise: My identity statement</strong></p>
 <p>Finish this sentence in the present tense, as if it's already true:</p>
-<p><em>I'm someone who</em> <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___.</p>
+<p class="wq"><em>I'm someone who</em> <span class="blank"></span>.</p><span class="write"><i></i><i></i><i></i></span>
 <p>Write it where you'll see it every day: your mirror, phone lock screen or water bottle.</p>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> I'm someone who ___. What did I do today that proves it?</li>
-<li><strong>Day 2:</strong> What almost stopped me today, and what did I do anyway?</li>
-<li><strong>Day 3:</strong> What's the smallest version of my habit I can do on a bad day?</li>
-<li><strong>Day 4:</strong> Where did I keep a promise to myself today?</li>
-<li><strong>Day 5:</strong> What felt easier than I expected?</li>
-<li><strong>Day 6:</strong> What's one thing I'm proud of this week?</li>
-<li><strong>Day 7:</strong> How many votes did I cast for the new me this week?</li>
+<li><strong>Day 1:</strong> I'm someone who <span class="blank"></span>. What did I do today that proves it?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> What almost stopped me today, and what did I do anyway?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> What's the smallest version of my habit I can do on a bad day?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> Where did I keep a promise to myself today?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> What felt easier than I expected?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> What's one thing I'm proud of this week?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> How many votes did I cast for the new me this week?<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> Days I showed up: ___ / 7. My biggest win: ___.</p>
+<p class="wq"><strong>Weekly check-in:</strong> Days I showed up: <span class="blank"></span> / 7. My biggest win: <span class="blank"></span>.</p><span class="write"><i></i><i></i><i></i></span>
 <h2>Week 2: Plan for real life (if-then)</h2>
 <p><strong>Theme:</strong> Willpower runs out. Plans don't.</p>
 <p>Week 2 is when the excitement wears off and real life shows up: a late meeting, a sick kid, a bad night's sleep. Women who decide ahead of time what they'll do when things go sideways are far more likely to follow through. That's an if-then plan.</p>
@@ -144,30 +150,30 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <td>use my Eating-Out Cheat Sheet and order a 2% Plate</td>
 </tr>
 <tr>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 <tr>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 <tr>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> What's the obstacle most likely to knock me off track this week?</li>
-<li><strong>Day 2:</strong> If ___ happens, then I will ___.</li>
-<li><strong>Day 3:</strong> Did an if-then plan save me today? Which one?</li>
-<li><strong>Day 4:</strong> What time of day am I most likely to slip? What's my plan for it?</li>
-<li><strong>Day 5:</strong> Who or what makes this harder, and how will I handle it?</li>
-<li><strong>Day 6:</strong> Write an if-then plan for the weekend.</li>
-<li><strong>Day 7:</strong> Which plan worked best this week, and which one needs a rewrite?</li>
+<li><strong>Day 1:</strong> What's the obstacle most likely to knock me off track this week?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> If <span class="blank"></span> happens, then I will <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> Did an if-then plan save me today? Which one?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> What time of day am I most likely to slip? What's my plan for it?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> Who or what makes this harder, and how will I handle it?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> Write an if-then plan for the weekend.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> Which plan worked best this week, and which one needs a rewrite?<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> Plans I used: <strong><em>. One I'll change: </em></strong>.</p>
+<p class="wq"><strong>Weekly check-in:</strong> Plans I used: <span class="blank"></span>. One I'll change: <span class="blank"></span>.</p><span class="write"><i></i><i></i><i></i></span>
 <h2>Week 3: Change the voice in your head</h2>
 <p><strong>Theme:</strong> Talk to yourself like someone you love.</p>
 <p>You'd never tell a friend "you're so lazy, you'll never stick with anything." But most of us say worse to ourselves every day. That voice isn't the truth. It's a habit, and habits can be retrained.</p>
@@ -190,47 +196,47 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <td>"I've shown up for 3 weeks straight."</td>
 </tr>
 <tr>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 <tr>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
-<td><strong><em>_</em></strong><strong><em>_</em></strong>__</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> What did my inner voice say today when things got hard?</li>
-<li><strong>Day 2:</strong> Rewrite one harsh thought as something a coach would say.</li>
-<li><strong>Day 3:</strong> What would I tell my best friend if she were in my shoes?</li>
-<li><strong>Day 4:</strong> Name 3 things my body did for me today.</li>
-<li><strong>Day 5:</strong> What story about myself am I ready to stop telling?</li>
-<li><strong>Day 6:</strong> Write one sentence I'll say to myself next time I want to quit.</li>
-<li><strong>Day 7:</strong> How has my self-talk shifted this week?</li>
+<li><strong>Day 1:</strong> What did my inner voice say today when things got hard?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> Rewrite one harsh thought as something a coach would say.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> What would I tell my best friend if she were in my shoes?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> Name 3 things my body did for me today.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> What story about myself am I ready to stop telling?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> Write one sentence I'll say to myself next time I want to quit.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> How has my self-talk shifted this week?<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> My new go-to phrase: ___.</p>
+<p class="wq"><strong>Weekly check-in:</strong> My new go-to phrase: <span class="blank"></span>.</p><span class="write"><i></i><i></i><i></i></span>
 <h2>Week 4: Never miss twice</h2>
 <p><strong>Theme:</strong> One miss is an accident. Two is the start of a new habit.</p>
 <p>You're past the halfway mark, and at some point you will miss: a workout, a meal plan, your water. That's not failure. What matters is what you do next. The rule is simple: <strong>never miss twice.</strong></p>
 <p><strong>Exercise: My bounce-back plan</strong></p>
 <ul>
-<li>When I miss a workout, my next move is: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>When I eat off-plan, my next meal will be: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>When I miss a whole day, the first thing I'll do tomorrow is: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>The person I'll text when I'm slipping: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
+<li>When I miss a workout, my next move is: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>When I eat off-plan, my next meal will be: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>When I miss a whole day, the first thing I'll do tomorrow is: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>The person I'll text when I'm slipping: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
 </ul>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> What does "falling off" usually look like for me?</li>
-<li><strong>Day 2:</strong> I slipped, so I'll ___.</li>
-<li><strong>Day 3:</strong> What's the all-or-nothing thought I need to let go of?</li>
-<li><strong>Day 4:</strong> When did I bounce back faster than I used to?</li>
-<li><strong>Day 5:</strong> What does "good enough" look like on a hard day?</li>
-<li><strong>Day 6:</strong> What's my streak right now, and what's protecting it?</li>
-<li><strong>Day 7:</strong> What have I learned about myself halfway through?</li>
+<li><strong>Day 1:</strong> What does "falling off" usually look like for me?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> I slipped, so I'll <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> What's the all-or-nothing thought I need to let go of?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> When did I bounce back faster than I used to?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> What does "good enough" look like on a hard day?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> What's my streak right now, and what's protecting it?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> What have I learned about myself halfway through?<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> Misses this week: <strong><em>. Times I missed twice in a row: </em></strong>.</p>
+<p class="wq"><strong>Weekly check-in:</strong> Misses this week: <span class="blank"></span>. Times I missed twice in a row: <span class="blank"></span>.</p><span class="write"><i></i><i></i><i></i></span>
 <blockquote>
 <p>Don't restart. Resume.</p>
 </blockquote>
@@ -240,30 +246,30 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 <p><strong>Exercise: My non-negotiables</strong></p>
 <p>Pick 3 standards small enough to keep on your worst day.</p>
 <ol>
-<li>Even when I don't feel like it, I <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___.</li>
-<li>Even when I'm busy, I <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___.</li>
-<li>Even when I'm off track, I <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___.</li>
+<li>Even when I don't feel like it, I <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
+<li>Even when I'm busy, I <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
+<li>Even when I'm off track, I <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
 </ol>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> Even when I don't feel like it, I ___.</li>
-<li><strong>Day 2:</strong> What's the difference between my goal and my standard?</li>
-<li><strong>Day 3:</strong> Where did I hold my standard today without motivation?</li>
-<li><strong>Day 4:</strong> What used to feel hard that now feels normal?</li>
-<li><strong>Day 5:</strong> What standard do I want my kids, friends or family to see me keep?</li>
-<li><strong>Day 6:</strong> Where am I still negotiating with myself?</li>
-<li><strong>Day 7:</strong> Which standard am I keeping after this challenge ends?</li>
+<li><strong>Day 1:</strong> Even when I don't feel like it, I <span class="blank"></span>.<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> What's the difference between my goal and my standard?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> Where did I hold my standard today without motivation?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> What used to feel hard that now feels normal?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> What standard do I want my kids, friends or family to see me keep?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> Where am I still negotiating with myself?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> Which standard am I keeping after this challenge ends?<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> Standards kept: ___ / 3, ___ / 7 days.</p>
+<p class="wq"><strong>Weekly check-in:</strong> Standards kept: <span class="blank"></span> / 3, <span class="blank"></span> / 7 days.</p><span class="write"><i></i><i></i><i></i></span>
 <h2>Week 6: Keep it</h2>
 <p><strong>Theme:</strong> The finish line is where your new normal starts.</p>
 <p>Most people treat the last week of a challenge like the end. You're going to treat it like a launch. Look back at who you were in Prep Week, notice what's changed, and decide which habits are coming with you.</p>
 <p><strong>Exercise: My 2% story</strong></p>
 <p>Write your story in 3 sentences:</p>
 <ol>
-<li><strong>Before:</strong> <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li><strong>What changed:</strong> <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li><strong>Who I am now:</strong> <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
+<li><strong>Before:</strong> <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>What changed:</strong> <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Who I am now:</strong> <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
 </ol>
 <p><strong>Keep, tweak, drop</strong></p>
 <div class="tbl"><table>
@@ -276,36 +282,36 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 </thead>
 <tbody>
 <tr>
-<td><strong><em>_</em></strong>_</td>
-<td><strong><em>_</em></strong>_</td>
-<td><strong><em>_</em></strong>_</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 <tr>
-<td><strong><em>_</em></strong>_</td>
-<td><strong><em>_</em></strong>_</td>
-<td><strong><em>_</em></strong>_</td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
+<td class="wcell"><span class="write"><i></i><i></i><i></i></span></td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Daily Mind prompts</strong></p>
 <ul>
-<li><strong>Day 1:</strong> Re-read my Prep Week answers. What's different now?</li>
-<li><strong>Day 2:</strong> What habit surprised me the most?</li>
-<li><strong>Day 3:</strong> What am I proudest of, inside and out?</li>
-<li><strong>Day 4:</strong> What will I do the week after this challenge ends?</li>
-<li><strong>Day 5:</strong> Who do I want to keep me accountable going forward?</li>
-<li><strong>Day 6:</strong> What would I tell a woman about to start this challenge?</li>
-<li><strong>Day 7:</strong> Write my 2% story in 3 sentences.</li>
+<li><strong>Day 1:</strong> Re-read my Prep Week answers. What's different now?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 2:</strong> What habit surprised me the most?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 3:</strong> What am I proudest of, inside and out?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 4:</strong> What will I do the week after this challenge ends?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 5:</strong> Who do I want to keep me accountable going forward?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 6:</strong> What would I tell a woman about to start this challenge?<span class="write"><i></i><i></i><i></i></span></li>
+<li><strong>Day 7:</strong> Write my 2% story in 3 sentences.<span class="write"><i></i><i></i><i></i></span></li>
 </ul>
-<p><strong>Weekly check-in:</strong> Did I hit my 7-week goal? What's my next one?</p>
+<p class="wq"><strong>Weekly check-in:</strong> Did I hit my 7-week goal? What's my next one?</p><span class="write"><i></i><i></i><i></i></span>
 <h2>After the challenge</h2>
 <p>You didn't just finish a challenge. You proved you can keep a promise to yourself for 7 weeks straight. That's the hardest part, and you already did it.</p>
 <p><strong>Your next 30 days</strong></p>
 <ul>
-<li>My standards I'm keeping: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>My next goal: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em> by </em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong></li>
-<li>How I'll track it: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
-<li>My plan for the first hard week: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>___</li>
+<li>My standards I'm keeping: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>My next goal: <span class="blank"></span> by <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>How I'll track it: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
+<li>My plan for the first hard week: <span class="blank"></span><span class="write"><i></i><i></i><i></i></span></li>
 </ul>
 <p><strong>Keep going with me</strong></p>
 <p>If you finished with 128+ points, your $97 credit toward online Standard or Premium coaching is waiting for you through Mar 1. If you want a simpler next step, the Reform Blueprint gives you 4 more weeks of structure. Either way, don't let this be the last time you choose yourself.</p>
