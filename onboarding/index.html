@@ -883,7 +883,8 @@ function persist(){ try{ localStorage.setItem("ra_onboard_draft",JSON.stringify(
 function restore(d){ S=d.S||{}; SIG=d.SIG||{}; STAMP=d.STAMP||{};
   const sv=SVCMAP[S.service]; $("#service").value=S.service||""; $("#svcFields").innerHTML=svcFieldsHTML(sv);
   writeFields(); $$("[data-ini]").forEach(i=>i.value=S["ini_"+i.dataset.ini]||""); Object.values(PADS).forEach(p=>p.load()); render(); }
-try{ const d=JSON.parse(localStorage.getItem("ra_onboard_draft")||"null"); if(d) restore(d); }catch{}
+// A link (?p=) always wins over a form saved on this device, unless the saved form is for the same person.
+try{ const d=JSON.parse(localStorage.getItem("ra_onboard_draft")||"null"); const ds=(d&&d.S)||{}; const same=!PLAN||(PLAN.email?String(ds.email||"").toLowerCase()===String(PLAN.email).toLowerCase():ds.service===PLAN.service); if(d&&same) restore(d); }catch{}
 function clearForm(){
   try{ localStorage.removeItem("ra_onboard_draft"); }catch{}
   S={}; SIG={}; STAMP={}; $("#service").value=""; $("#svcFields").innerHTML="";
