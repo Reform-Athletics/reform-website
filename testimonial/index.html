@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Your Story | Reform Athletics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+  :root { --ink:#0b0b0c; --charcoal:#1a1a1c; --rose:#c08a78; --rose-deep:#9c7463; --rose-text:#7d5a4b; --ivory:#f3f2f0; --line:#d9c3b9; --muted:#5c5653; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ivory); color:var(--charcoal); font-family:'Jost',system-ui,sans-serif; line-height:1.6; }
+  a { color:var(--rose-text); }
+  .top { padding:22px 24px; border-bottom:1px solid var(--line); text-align:center; }
+  .top img { width:96px; height:auto; }
+  main { max-width:620px; margin:0 auto; padding:40px 22px 70px; }
+  .eyebrow { font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--rose-text); margin:0 0 10px; }
+  h1 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:40px; line-height:1.15; margin:0 0 14px; color:var(--ink); }
+  p.lead { color:var(--muted); margin:0 0 28px; }
+  label { display:block; font-weight:500; margin:22px 0 8px; }
+  .hint { font-weight:400; color:var(--muted); font-size:14px; }
+  input[type=text], input[type=email], textarea { width:100%; font:inherit; padding:13px 14px; border:1px solid var(--line); background:#fff; border-radius:2px; color:var(--charcoal); }
+  textarea { min-height:190px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid var(--rose); outline-offset:1px; }
+  fieldset { border:1px solid var(--line); background:#fff; padding:16px 18px 10px; margin:24px 0 0; border-radius:2px; }
+  legend { font-weight:500; padding:0 6px; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin:0 0 12px; font-weight:400; }
+  .check input { margin-top:5px; accent-color:var(--rose-deep); width:17px; height:17px; flex:none; }
+  .radio-row { display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 10px; }
+  .radio-row label { display:flex; gap:6px; align-items:center; margin:0; font-weight:400; }
+  .btn { display:inline-block; border:0; cursor:pointer; background:var(--ink); color:var(--ivory); font:600 13px 'Jost',sans-serif; letter-spacing:2px; text-transform:uppercase; padding:16px 28px; border-radius:2px; text-decoration:none; }
+  .btn:hover { background:var(--rose-deep); color:#fff; }
+  .btn.rose { background:var(--rose); color:var(--ink); }
+  .btn[disabled] { opacity:.5; cursor:wait; }
+  .actions { margin-top:28px; }
+  .error { color:#9c3b2f; margin-top:12px; min-height:1.2em; }
+  .hidden { display:none !important; }
+  .done-card { background:#fff; border:1px solid var(--line); border-top:2px solid var(--rose); padding:28px 24px; }
+  .quote { background:var(--ivory); border-left:2px solid var(--rose); padding:14px 16px; white-space:pre-wrap; margin:16px 0; font-style:italic; }
+  .steps { display:grid; gap:12px; margin-top:18px; }
+  .steps .btn { text-align:center; }
+  .small { font-size:14px; color:var(--muted); }
+  footer { text-align:center; padding:30px 20px; font-family:'Cormorant Garamond',Georgia,serif; color:var(--rose-text); font-size:20px; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/"><img src="/assets/ra-logo.png" alt="Reform Athletics"></a></div>
+<main>
+  <section id="form-view">
+    <p class="eyebrow">Share your story</p>
+    <h1 id="title">Tell us what's changed.</h1>
+    <p class="lead" id="lead">Write it once here. You choose where it can be shared, and nothing goes anywhere without your permission. It takes about two minutes.</p>
+    <form id="story-form" novalidate>
+      <label for="name">Your first name</label>
+      <input type="text" id="name" name="name" autocomplete="given-name" required maxlength="80">
+      <label for="email">Your email <span class="hint">(so Priscilla knows it's you)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" required maxlength="160">
+      <label for="story">Your story <span class="hint" id="story-hint">What's changed since you started? How do you feel now? What would you tell someone thinking about starting?</span></label>
+      <textarea id="story" name="story" required maxlength="3000"></textarea>
+
+      <fieldset>
+        <legend>Where can Priscilla share it?</legend>
+        <label class="check"><input type="checkbox" name="ok_website" checked> On the Reform Athletics website</label>
+        <label class="check"><input type="checkbox" name="ok_social" checked> On Reform Athletics social media</label>
+        <label class="check"><input type="checkbox" name="ok_consult" checked> In consultations with people thinking about coaching</label>
+        <p class="small" style="margin:4px 0 8px">How should your name appear?</p>
+        <div class="radio-row">
+          <label><input type="radio" name="name_display" value="first_initial" checked> First name + last initial</label>
+          <label><input type="radio" name="name_display" value="first"> First name only</label>
+          <label><input type="radio" name="name_display" value="anonymous"> Anonymous</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="minor-box" class="hidden">
+        <legend>For parents and guardians</legend>
+        <label class="check"><input type="checkbox" name="guardian_confirm"> I'm the parent or guardian, and I'm sharing this on behalf of my child.</label>
+        <label class="check"><input type="checkbox" name="minor_review_ok"> My child may also leave their own review on Google or Facebook if they'd like.</label>
+      </fieldset>
+
+      <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="actions"><button class="btn" type="submit" id="send">Share my story</button></div>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="done-view" class="hidden">
+    <div class="done-card">
+      <p class="eyebrow">Thank you</p>
+      <h1 style="font-size:34px">Thank you, <span id="done-name"></span>.</h1>
+      <p>Your words are saved for Priscilla. This means more than you know. 🖤</p>
+      <div id="review-steps">
+        <p><b>Want to help even more?</b> Reviews on Google and Facebook help other women find coaching that works. Copy your words, then paste them into the review box.</p>
+        <div class="quote" id="quote"></div>
+        <div class="steps">
+          <button class="btn rose" type="button" id="copy">Copy my words</button>
+          <a class="btn" id="google" target="_blank" rel="noopener">Post on Google</a>
+          <a class="btn" id="facebook" target="_blank" rel="noopener">Recommend on Facebook</a>
+        </div>
+        <p class="small" id="copied" style="min-height:1.2em"></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Every Rep. Every Choice. Reformed.</footer>
+<script>
+  // ===== SETTINGS =====
+  var WEBHOOK_URL = 'https://n8n.crm.reformathletics.net/webhook/client-testimonial';
+  var GOOGLE_REVIEW_URL = '';    // Google Business Profile "write a review" link (blank = button hidden)
+  var FACEBOOK_REVIEW_URL = '';  // Facebook page reviews / recommendations link (blank = button hidden)
+  // ====================
+  var qs = new URLSearchParams(location.search);
+  var child = (qs.get('k') || '').slice(0, 60);
+  var f = document.getElementById('story-form');
+  if (qs.get('n')) f.name.value = qs.get('n').slice(0, 80);
+  if (qs.get('e')) f.email.value = qs.get('e').slice(0, 160);
+  if (child) {
+    document.getElementById('minor-box').classList.remove('hidden');
+    document.getElementById('title').textContent = 'Tell us what’s changed for ' + child + '.';
+    document.getElementById('story-hint').textContent = 'What have you seen change since ' + child + ' started? How are they feeling now?';
+  }
+  var g = document.getElementById('google'), fb = document.getElementById('facebook');
+  if (GOOGLE_REVIEW_URL) g.href = GOOGLE_REVIEW_URL; else g.classList.add('hidden');
+  if (FACEBOOK_REVIEW_URL) fb.href = FACEBOOK_REVIEW_URL; else fb.classList.add('hidden');
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('error'); err.textContent = '';
+    var story = f.story.value.trim(), name = f.name.value.trim(), email = f.email.value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || story.length < 10) { err.textContent = 'Please add your name, your email and a few words about your experience.'; return; }
+    if (child && !f.guardian_confirm.checked) { err.textContent = 'Please confirm you’re the parent or guardian.'; return; }
+    var btn = document.getElementById('send'); btn.disabled = true; btn.textContent = 'Sending…';
+    var body = { name: name, email: email, story: story, client_id: qs.get('c') || '', child: child,
+      ok_website: f.ok_website.checked, ok_social: f.ok_social.checked, ok_consult: f.ok_consult.checked,
+      name_display: (f.querySelector('input[name=name_display]:checked') || {}).value || 'first_initial',
+      guardian_confirm: child ? f.guardian_confirm.checked : null, minor_review_ok: child ? f.minor_review_ok.checked : null,
+      company: f.company.value };
+    fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error('bad status'); })
+      .then(function () {
+        document.getElementById('form-view').classList.add('hidden');
+        document.getElementById('done-view').classList.remove('hidden');
+        document.getElementById('done-name').textContent = name;
+        document.getElementById('quote').textContent = story;
+        if (!GOOGLE_REVIEW_URL && !FACEBOOK_REVIEW_URL) document.getElementById('review-steps').classList.add('hidden');
+        if (child && !f.minor_review_ok.checked) document.getElementById('review-steps').classList.add('hidden');
+        window.scrollTo(0, 0);
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Share my story'; err.textContent = 'Something went wrong sending that. Please try again, or reply to Priscilla’s email with your story.'; });
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var t = document.getElementById('quote').textContent, msg = document.getElementById('copied');
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { msg.textContent = 'Copied. Now tap Google or Facebook and paste it in.'; },
+      function () { msg.textContent = 'Press and hold the text above to copy it.'; });
+  });
+</script>
+</body>
+</html>
