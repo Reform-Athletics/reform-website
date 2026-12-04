@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Beta · Reform Athletics</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Join the Reform Athletics app beta list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--black:#0b0b0c;--charcoal:#1a1a1c;--rose:#c08a78;--ivory:#f3f2f0;--muted:#b9b4ae;--line:rgba(192,138,120,.28);
+    --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--black);color:var(--ivory);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--rose)}
+  main{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+  .card{width:100%;max-width:480px;background:var(--charcoal);border:1px solid var(--line);padding:48px 40px 40px;text-align:center}
+  .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin:0}
+  h1{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1.05;margin:10px 0 14px}
+  h1 em{color:var(--rose)}
+  .rule{width:48px;height:1px;background:var(--rose);margin:0 auto 20px}
+  p{font-size:15px;line-height:1.7;color:#d6d2cd;margin:0 0 22px}
+  form{display:flex;flex-direction:column;gap:12px;text-align:left}
+  label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  input[type=email]{width:100%;background:var(--black);border:1px solid rgba(243,242,240,.18);color:var(--ivory);font-family:var(--sans);font-size:16px;padding:14px 16px;outline:none;border-radius:0}
+  input:focus{border-color:var(--rose)}
+  .hp{position:absolute;left:-9999px}
+  button{margin-top:6px;min-height:52px;background:var(--rose);color:var(--black);border:0;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer}
+  button:disabled{opacity:.6}
+  .err{display:none;font-size:13px;color:#e3a99a;text-align:center;margin:4px 0 0}
+  .thanks{display:none}
+  .done form,.done .intro{display:none}
+  .done .thanks{display:block}
+  footer{margin-top:28px;font-family:var(--serif);font-style:italic;font-size:17px}
+  footer small{display:block;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-top:8px}
+  @media (max-width:480px){.card{padding:40px 22px 32px}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="card">
+    <p class="eyebrow">Reform Athletics App</p>
+    <h1>Join the <em>beta.</em></h1>
+    <div class="rule"></div>
+    <div class="intro">
+      <p>Get in first, help shape the app before anyone else sees it, and lock in founding pricing. I'll email you the moment beta opens.</p>
+    </div>
+    <form id="form" method="post" action="https://news.reformathletics.net/subscription/form">
+      <!-- Listmonk list UUID for "App Beta Testers" -->
+      <input type="hidden" name="l" value="BETA_LIST_UUID">
+      <div class="hp" aria-hidden="true"><label for="nonce">Leave blank</label><input type="text" id="nonce" name="nonce" tabindex="-1" autocomplete="off"></div>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required>
+      <button type="submit" id="btn">Count me in</button>
+      <p class="err" id="err">Something went wrong. Please try again, or email support@reformathletics.net.</p>
+    </form>
+    <div class="thanks" role="status" aria-live="polite">
+      <p style="font-family:var(--serif);font-size:26px;line-height:1.3;color:var(--ivory)">You're on the list.</p>
+      <p>I'll email you as soon as the beta opens. Thank you for helping me build this.</p>
+      <p><a href="https://reformathletics.net/edit/">Back to The Edit</a></p>
+    </div>
+    <footer>Every Rep. Every Choice. Reformed.<small><a href="https://reformathletics.net" style="text-decoration:none">reformathletics.net</a></small></footer>
+  </div>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('email');
+  if(q){ q=q.trim().replace(/ /g,'+'); if(q.indexOf('{{')<0) document.getElementById('email').value=q; }
+  var form=document.getElementById('form'), btn=document.getElementById('btn'), err=document.getElementById('err');
+  form.addEventListener('submit',function(e){
+    if(!window.fetch||!window.URLSearchParams) return;
+    e.preventDefault();
+    if(document.getElementById('nonce').value) return;
+    btn.disabled=true; btn.textContent='Saving…'; err.style.display='none';
+    fetch(form.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(form))})
+      .then(function(){ document.getElementById('card').classList.add('done'); })
+      .catch(function(){ err.style.display='block'; btn.disabled=false; btn.textContent='Count me in'; });
+  });
+})();
+</script>
+</body>
+</html>
