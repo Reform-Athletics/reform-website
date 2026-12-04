@@ -329,6 +329,7 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4554575688125651&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6d8d4a5a-0c23-4961-a37e-c6823e80f648"></script>
 </head>
 <body>
 
@@ -662,6 +663,22 @@ var calm=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matc
 if(!calm&&'IntersectionObserver' in window){io=new IntersectionObserver(function(es){es.forEach(function(e){if(user)return;
  if(e.isIntersecting){v.muted=true;v.setAttribute('muted','');var p=v.play();if(p&&p.then)p.then(function(){if(!user)w.classList.add('auto');}).catch(function(){});}
  else if(w.classList.contains('auto')){v.pause();}});},{threshold:.5});io.observe(w);}
+})();
+</script>
+<script>
+/* Engagement tracking (Umami): how far visitors scroll, which sections they reach, video plays, button taps. Each event fires once per visit. */
+(function(){var sent={};function t(n,d){if(sent[n])return;sent[n]=1;try{if(window.umami)umami.track(n,d);}catch(e){}}
+var ad=(new URLSearchParams(location.search).get('utm_content')||'organic').slice(0,60);
+function depth(){var h=document.documentElement,max=h.scrollHeight-innerHeight;if(max<=0)return;var p=(scrollY/max)*100;[25,50,75,90].forEach(function(m){if(p>=m)t('scroll-'+m,{ad:ad});});}
+addEventListener('scroll',depth,{passive:true});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){t('saw-'+e.target.className.split(' ')[0],{ad:ad});io.unobserve(e.target);}});},{threshold:.35});
+document.querySelectorAll('main section, body > section').forEach(function(s){if(s.className)io.observe(s);});}
+var v=document.querySelector('#vsl video');if(v){document.querySelectorAll('#vsl button').forEach(function(b){b.addEventListener('click',function(){t('video-play-sound',{ad:ad});});});
+v.addEventListener('timeupdate',function(){if(!v.muted&&v.duration){var q=v.currentTime/v.duration;if(q>=.5)t('video-50pct',{ad:ad});if(q>=.9)t('video-finished',{ad:ad});}});}
+document.querySelectorAll('[data-checkout]').forEach(function(a){a.addEventListener('click',function(){t('buy-click',{ad:ad});});});
+var tl=document.querySelector('.trylink a');if(tl)tl.addEventListener('click',function(){t('free-day-link',{ad:ad});});
+var f=document.getElementById('tryForm');if(f)f.addEventListener('submit',function(){t('free-day-submit',{ad:ad});});
+setTimeout(function(){t('stayed-30s',{ad:ad});},30000);setTimeout(function(){t('stayed-2min',{ad:ad});},120000);
 })();
 </script>
 </body>
