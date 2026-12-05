@@ -493,7 +493,7 @@ fbq('track','PageView');
 <li><b>4 · Mind</b> One question, answered honestly.</li>
 </ul>
 </div>
-<form id="tryForm" novalidate>
+<form id="tryForm" method="get" action="/2-percent/free-day/quiz/" novalidate>
 <h3>Your free 2% Day is ready.</h3>
 <p class="formsub">Where should I send it? It opens right away. Do it today or tomorrow, whenever your 29 minutes are.</p>
 <label for="tryName">First name</label><input id="tryName" name="name" autocomplete="given-name" required>
@@ -595,16 +595,29 @@ box.querySelectorAll('button.back').forEach(function(b){b.addEventListener('clic
 
 var f=document.getElementById('tryForm'),err=document.getElementById('tryErr');
 ['tryName','tryEmail'].forEach(function(id){document.getElementById(id).addEventListener('focus',function(){t('qz-form-start',{ad:ad});});});
-f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');err.textContent='';
- var name=document.getElementById('tryName').value.trim(),email=document.getElementById('tryEmail').value.trim();
+var busy=false;
+function signUp(name,email,how){
+ if(busy)return;err.textContent='';
  if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Add your first name and email.';t('qz-error',{ad:ad,why:'invalid'});return;}
- b.disabled=true;var src=((q.get('utm_source')||'site')+'-fdq').slice(0,40);
+ busy=true;var b=f.querySelector('button');b.disabled=true;var label=b.innerHTML;b.innerHTML='Opening your 2% Day&hellip;';
+ t('qz-submit-try',{ad:ad,how:how});
+ var src=((q.get('utm_source')||'site')+'-fdq').slice(0,40);
  var quiz=['stop','goal'].map(function(k){return LABELS[ans[k]];}).filter(Boolean).join(' · ');
- fetch('https://coach.reformathletics.net/api/2percent/try',{method:'POST',headers:{'content-type':'application/json'},
-  body:JSON.stringify({name:name,email:email,website:f.elements.website.value,src:src,level:ans.level||'',quiz:quiz,result:(RESULTS[ans.stop]||{}).title||''})})
+ // text/plain keeps this a "simple" request (no CORS preflight), which Instagram/Facebook in-app browsers handle more reliably
+ fetch('https://coach.reformathletics.net/api/2percent/try',{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},
+  body:JSON.stringify({name:name,email:email,website:(f.elements.website&&f.elements.website.value)||'',src:src,level:ans.level||'',quiz:quiz,result:(RESULTS[ans.stop]||{}).title||''})})
  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Something went wrong. Try again.');return d;});})
- .then(function(d){t('qz-submit',{ad:ad,result:ans.stop||''});if(window.fbq){fbq('track','Lead',{content_name:'2% Day'});}flush();setTimeout(function(){location.href=d.url;},400);})
- .catch(function(x){err.textContent=x.message||'Something went wrong. Try again.';t('qz-error',{ad:ad,why:String(x.message||'network').slice(0,60)});b.disabled=false;});});
+ .then(function(d){t('qz-submit',{ad:ad,result:ans.stop||'',how:how});if(window.fbq){fbq('track','Lead',{content_name:'2% Day'});}flush();
+  if(d.url){setTimeout(function(){location.href=d.url;},400);}else{b.innerHTML='You&rsquo;re in. Check your email.';}})
+ .catch(function(x){busy=false;b.disabled=false;b.innerHTML=label;var m=String(x&&x.message||x||'network');t('qz-error',{ad:ad,why:m.slice(0,60)});
+  err.textContent=/fetch|load failed|network/i.test(m)?'Connection hiccup. Tap the button again.':m;});
+}
+f.addEventListener('submit',function(e){e.preventDefault();signUp(document.getElementById('tryName').value.trim(),document.getElementById('tryEmail').value.trim(),'form');});
+window.addEventListener('error',function(e){t('qz-js-error',{ad:ad,m:String(e.message||'').slice(0,80)});});
+// If the browser ever submitted the form natively (reload with ?name=&email=), finish the sign-up and clean the address bar.
+if(q.get('email')){var n0=(q.get('name')||'').trim(),e0=(q.get('email')||'').trim();q.delete('name');q.delete('email');q.delete('website');
+ try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);}catch(x){}
+ document.getElementById('tryName').value=n0;document.getElementById('tryEmail').value=e0;show(4,false);t('qz-native-submit',{ad:ad});signUp(n0,e0,'native');}
 
 var ch=document.getElementById('seeChallenge');if(ch){ch.href='/2-percent/'+location.search;ch.addEventListener('click',function(){t('fd-see-challenge',{ad:ad});});}
 
