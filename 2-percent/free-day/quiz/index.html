@@ -392,6 +392,9 @@ fbq('track','PageView');
 .qz .res .kicker{color:var(--copper-d)}
 .qz .res h2{margin-top:8px}
 .qz .res #rBody p{font-size:17px;color:var(--soft);margin:0 0 14px}
+.qz .proof{margin:4px 0 0;padding:16px 18px;background:var(--white);border-left:3px solid var(--copper-d)}
+.qz .proof p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.3;color:var(--ink);margin:0}
+.qz .proof cite{display:block;margin-top:10px;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper-d);font-weight:600}
 .qz .plan{margin:20px 0 0;border-top:1px solid var(--line);padding-top:16px}
 .qz .plan>p{font-weight:500;margin:0 0 6px}
 .qz .plan ul{list-style:none}
@@ -481,6 +484,7 @@ fbq('track','PageView');
 <p class="kicker">Your result</p>
 <h2 id="rTitle"></h2>
 <div id="rBody"></div>
+<blockquote class="proof" id="rProof"></blockquote>
 <div class="plan">
 <p id="rGoal"></p>
 <ul>
@@ -551,16 +555,16 @@ t('qz-view',{ad:ad});
 setTimeout(function(){t('stayed-30s',{ad:ad});},30000);setTimeout(function(){t('stayed-2min',{ad:ad});},120000);
 
 var RESULTS={
- time:{title:'The Overbooked Achiever',body:[
+ time:{quote:"\u2026her weekly check ins creates a phenomenal experience that fits into my schedule as I choose.",cite:"Google review \u00b7 one-on-one client",title:'The Overbooked Achiever',body:[
   "You're not short on discipline. You're short on hours. Every plan you've tried assumed you had an hour to give, and you don't.",
   "The 2% Challenge was built for exactly that: 29 minutes a day, and on your hardest days a 20-minute version or a Daily Minimum that still counts. You don't need more time. You need a plan that fits the time you have."]},
- restart:{title:'The Strong Starter',body:[
+ restart:{quote:"I miss sometimes and she encourages me to keep going and just pick up where I left off.",cite:"Google review \u00b7 one-on-one client",title:'The Strong Starter',body:[
   "Starting has never been your problem. You go all in, life gets loud, one missed day turns into two, and you're back at the beginning.",
   "What's missing isn't effort. It's a plan built to survive a bad week. In the 2% Challenge a short day still counts, so one rough Tuesday doesn't send you back to the start, and you have a coach and a group of women expecting you back tomorrow."]},
- unsure:{title:'The Ready Beginner',body:[
+ unsure:{quote:"She developed a personalized fitness plan tailored to my goals, lifestyle, and fitness level, making it both challenging and realistic to maintain.",cite:"Google review \u00b7 client and host of The Reset 2026",title:'The Ready Beginner',body:[
   "You don't need more motivation. You need someone to tell you exactly what to do today. Apps and YouTube give you a thousand options and no plan.",
   "In the 2% Challenge every day is laid out for you: a follow-along workout with a timer and a beginner option for every move, one simple food focus and one question for your mindset. You just press play."]},
- others:{title:'The One Who Carries Everyone',body:[
+ others:{quote:"She meets people where they are while encouraging them to become the best versions of themselves.",cite:"Google review \u00b7 client and host of The Reset 2026",title:'The One Who Carries Everyone',body:[
   "You show up for everyone: work, kids, family, friends. By the time it's your turn, there's nothing left.",
   "Here's what I learned as a mom and an Army officer: taking 2% for yourself isn't selfish. It's what keeps you strong enough to carry the other 98%. The 2% Challenge gives you 29 protected minutes a day, with a group of women doing the same, so you stop being last on your own list."]}
 };
@@ -577,6 +581,7 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function result(){var r=RESULTS[ans.stop]||RESULTS.time;
  document.getElementById('rTitle').textContent=r.title;
  document.getElementById('rBody').innerHTML=r.body.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+ document.getElementById('rProof').innerHTML='<p>\u201C'+esc(r.quote)+'\u201D</p><cite>\u2605\u2605\u2605\u2605\u2605 '+esc(r.cite)+'</cite>';
  document.getElementById('rGoal').textContent='You want '+(GOALS[ans.goal]||'a change')+' by February 21. Here’s your first day:';
  document.getElementById('rMove').textContent=LEVELS[ans.level]||LEVELS.elevate;
  t('qz-result-'+(ans.stop||'time'),{ad:ad});}
