@@ -390,7 +390,7 @@ fbq('track','PageView');
 <div class="byline"><img src="/2-percent/media/priscilla-avatar.webp" width="60" height="60" alt="Priscilla, your coach"><p>Coached by <b>Priscilla</b>, Army officer and mom, for women who are done starting over.</p></div>
 </div>
 <div class="try fd" id="start">
-<form id="tryForm" novalidate>
+<form id="tryForm" method="get" action="/2-percent/free-day/" novalidate>
 <h2>Invest your 2% today</h2>
 <p class="formsub">It opens right away. Do it today or tomorrow, whenever your 29 minutes are.</p>
 <label for="tryName">First name</label><input id="tryName" name="name" autocomplete="given-name" required>
@@ -433,21 +433,38 @@ fbq('track','PageView');
 <footer><div class="wrap"><span>&copy; Reform Athletics LLC</span><span><em style="font-size:17px">Every Rep. Every Choice. Reformed.</em></span><a href="/">reformathletics.net</a></div></footer>
 
 <script>
-(function(){var sent={};function t(n,d){if(sent[n])return;sent[n]=1;try{if(window.umami)umami.track(n,d);}catch(e){}}
+(function(){
+// Umami may load after this script: queue events until it's ready, send each once.
+var sent={},queue=[];function flush(){if(!window.umami)return;while(queue.length){var x=queue.shift();try{umami.track(x[0],x[1]);}catch(e){}}}
+function t(n,d){if(sent[n])return;sent[n]=1;queue.push([n,d]);flush();}
+var tries=0,iv=setInterval(function(){flush();if(window.umami||++tries>40)clearInterval(iv);},500);
 var q=new URLSearchParams(location.search),ad=(q.get('utm_content')||'organic').slice(0,60);
+window.addEventListener('error',function(e){t('fd-js-error',{ad:ad,m:String(e.message||'').slice(0,80)});});
 t('fd-view',{ad:ad});
 setTimeout(function(){t('fd-stayed-30s',{ad:ad});},30000);
 var ch=document.getElementById('seeChallenge');if(ch){var qs=location.search;ch.href='/2-percent/'+qs;ch.addEventListener('click',function(){t('fd-see-challenge',{ad:ad});});}
-var f=document.getElementById('tryForm'),err=document.getElementById('tryErr');
-['tryName','tryEmail'].forEach(function(id){document.getElementById(id).addEventListener('focus',function(){t('fd-form-start',{ad:ad});});});
-f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');err.textContent='';
- var name=document.getElementById('tryName').value.trim(),email=document.getElementById('tryEmail').value.trim();
- if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Add your first name and email.';return;}
- b.disabled=true;var src=((q.get('utm_source')||'site')+'-fd').slice(0,40);
- fetch('https://coach.reformathletics.net/api/2percent/try',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,email:email,website:f.elements.website.value,src:src})})
+var f=document.getElementById('tryForm'),err=document.getElementById('tryErr'),nameEl=document.getElementById('tryName'),emailEl=document.getElementById('tryEmail');
+[nameEl,emailEl].forEach(function(el){el.addEventListener('focus',function(){t('fd-form-start',{ad:ad});});});
+var busy=false;
+function signUp(name,email,how){
+ if(busy)return;err.textContent='';
+ if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Add your first name and email.';t('fd-invalid',{ad:ad});return;}
+ busy=true;var b=f.querySelector('button');b.disabled=true;var label=b.innerHTML;b.innerHTML='Opening your 2% Day&hellip;';
+ t('fd-submit-try',{ad:ad,how:how});
+ var src=((q.get('utm_source')||'site')+'-fd').slice(0,40);
+ // text/plain keeps this a "simple" request (no CORS preflight), which in-app browsers handle more reliably
+ fetch('https://coach.reformathletics.net/api/2percent/try',{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},body:JSON.stringify({name:name,email:email,website:(f.elements.website&&f.elements.website.value)||'',src:src})})
  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Something went wrong. Try again.');return d;});})
- .then(function(d){t('fd-submit',{ad:ad});if(window.fbq){fbq('track','Lead',{content_name:'2% Day'});}setTimeout(function(){location.href=d.url;},300);})
- .catch(function(x){err.textContent=x.message;b.disabled=false;});});
+ .then(function(d){t('fd-submit',{ad:ad,how:how});if(window.fbq){fbq('track','Lead',{content_name:'2% Day'});}
+  if(d.url){setTimeout(function(){location.href=d.url;},300);}else{b.innerHTML='You&rsquo;re in. Check your email.';}})
+ .catch(function(x){busy=false;b.disabled=false;b.innerHTML=label;var m=String(x&&x.message||x);t('fd-submit-error',{ad:ad,m:m.slice(0,80)});
+  err.textContent=/fetch|load failed|network/i.test(m)?'Connection hiccup. Tap the button again.':m;});
+}
+f.addEventListener('submit',function(e){e.preventDefault();signUp(nameEl.value.trim(),emailEl.value.trim(),'form');});
+// If the browser ever submitted the form the old-fashioned way (page reload with ?name=&email=), finish the sign-up and clean the address bar.
+if(q.get('email')){var n0=(q.get('name')||'').trim(),e0=(q.get('email')||'').trim();q.delete('name');q.delete('email');q.delete('website');
+ try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);}catch(x){}
+ nameEl.value=n0;emailEl.value=e0;t('fd-native-submit',{ad:ad});signUp(n0,e0,'native');}
 })();
 </script>
 </body>
