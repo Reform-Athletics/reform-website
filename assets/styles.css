@@ -653,3 +653,18 @@ header.site{position:sticky;top:0;z-index:60}
 @media (max-width:860px){.ch-grid{grid-template-columns:1fr;gap:36px}.ch-card:nth-child(n){margin-left:0}}
 .form-status{margin:0;min-height:1.2em;font-size:.9rem}
 .form-status.ok{color:var(--rose-light)}.form-status.err{color:#e0a090}
+
+/* ---------- Home: Journal / podcast ---------- */
+.journal-home{position:relative}
+.jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.jcard{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--hairline);background:linear-gradient(165deg,rgba(40,33,32,.9),rgba(16,15,16,.96));transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.jcard:hover{transform:translateY(-6px);border-color:rgba(192,138,120,.5);box-shadow:0 36px 60px -34px rgba(192,138,120,.45)}
+.jthumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
+.jthumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.jplay{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(11,11,12,.62);border:1px solid var(--rose)}
+.jplay:after{content:"";position:absolute;left:21px;top:16px;border-left:15px solid var(--rose-light);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.jmeta{display:grid;gap:6px;padding:20px 22px 24px;text-align:left}
+.jmeta .k{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+.jmeta b{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.25;color:var(--ivory)}
+.jmeta span:last-child{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.jgrid{grid-template-columns:1fr}}
