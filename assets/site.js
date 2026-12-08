@@ -18,28 +18,48 @@
     a.addEventListener('click', function () { var c = document.getElementById('menu-check'); if (c) c.checked = false; });
   });
 
-  // Contact form: opens the visitor's email app with the inquiry pre-filled
+  // Contact form: sends the inquiry to the CRM (n8n). If that fails for any reason,
+  // it falls back to opening the visitor's email app with the inquiry pre-filled.
   var form = document.getElementById('inquiry-form');
   if (form) {
+    var INQUIRY_URL = 'https://n8n.crm.reformathletics.net/webhook/website-inquiry';
+    var ts = document.createElement('input'); ts.type = 'hidden'; ts.name = 't'; ts.value = String(Date.now()); form.appendChild(ts);
+    var status = form.querySelector('.form-status');
+    function say(msg, ok) { if (!status) return; status.textContent = msg; status.className = 'form-status full ' + (ok ? 'ok' : 'err'); }
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var f = new FormData(form);
-      var lines = [
-        'Full name: ' + (f.get('name') || ''),
-        'Email: ' + (f.get('email') || ''),
-        'Phone: ' + (f.get('phone') || ''),
-        'Preferred training type: ' + (f.get('type') || ''),
-        'Primary fitness goal: ' + (f.get('goal') || ''),
-        'Preferred training frequency: ' + (f.get('frequency') || ''),
-        'General availability: ' + (f.get('availability') || ''),
-        'Location / ZIP: ' + (f.get('zip') || ''),
-        'Preferred contact method: ' + (f.get('contact_method') || ''),
-        '',
-        'Anything else: ' + (f.get('notes') || '')
-      ];
-      var subject = 'Training Inquiry — ' + (f.get('type') || 'Reform Athletics') + ' — ' + (f.get('name') || '');
-      window.location.href = 'mailto:priscilla@reformathletics.net?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(lines.join('\n'));
+      if (f.get('website')) { return; } // honeypot
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      var body = new URLSearchParams();
+      f.forEach(function (v, k) { body.append(k, v); });
+      body.append('source', 'website-contact');
+      body.append('page', location.pathname);
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) body.append(k, q.get(k)); });
+      function mailtoFallback() {
+        var lines = [
+          'Full name: ' + (f.get('name') || ''), 'Email: ' + (f.get('email') || ''), 'Phone: ' + (f.get('phone') || ''),
+          'Preferred training type: ' + (f.get('type') || ''), 'Primary fitness goal: ' + (f.get('goal') || ''),
+          'Preferred training frequency: ' + (f.get('frequency') || ''), 'General availability: ' + (f.get('availability') || ''),
+          'Location / ZIP: ' + (f.get('zip') || ''), 'Preferred contact method: ' + (f.get('contact_method') || ''),
+          '', 'Anything else: ' + (f.get('notes') || '')
+        ];
+        var subject = 'Training Inquiry — ' + (f.get('type') || 'Reform Athletics') + ' — ' + (f.get('name') || '');
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        say('We could not send that automatically, so your email app is opening with your inquiry filled in. Please press send there.', false);
+        window.location.href = 'mailto:priscilla@reformathletics.net?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+      }
+      fetch(INQUIRY_URL, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), keepalive: true })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); })
+        .then(function () {
+          form.reset();
+          if (btn) { btn.disabled = false; btn.textContent = label; }
+          say('Thank you. Your inquiry is in, and Priscilla will follow up personally.', true);
+        })
+        .catch(mailtoFallback);
     });
   }
 })();

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20261016c">
+<link rel="stylesheet" href="assets/styles.css?v=20261208a">
 <script>(function(){try{if(sessionStorage.getItem('ra_intro')){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('ra_intro','1')}}catch(e){}})();</script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="6d8d4a5a-0c23-4961-a37e-c6823e80f648"></script>
 </head>
@@ -47,6 +47,7 @@
           <a href="/other-services.html">Other Services</a>
         </div>
       </div>
+      <a href="/2-percent/">2% Challenge</a>
       <a href="/app.html">App</a>
       <a href="/journal/">Journal</a>
       <a href="/about.html">About</a>
@@ -112,6 +113,34 @@
     </div>
   </div>
 </section>
+
+<section id="challenge" class="challenge">
+  <div class="wrap">
+    <div class="ch-grid">
+      <div>
+        <div class="eyebrow reveal">The New Year 2% Challenge &middot; Jan 4 to Feb 21 &middot; Online</div>
+        <h2 class="title reveal">Give 2%. <em>Transform 100%.</em></h2>
+        <p class="lead reveal">2% of your day (just 29 minutes) for 7 weeks. Come out of it stronger, with more energy and a routine that finally holds, even when your days are already full.</p>
+        <div class="actions reveal">
+          <a class="btn btn-solid" href="/2-percent/">Claim my spot &middot; <span data-ch="price">$67</span></a>
+          <a class="btn btn-line" href="/2-percent/free-day/">Try a free 2% day first</a>
+        </div>
+        <p class="ch-note reveal" data-ch="note">Early bird ends Dec 15, then $97 &middot; Founding class limited to 40 women</p>
+      </div>
+      <div class="ch-cards reveal">
+        <div class="ch-card"><b>20</b><span class="k">Move</span><span>A follow-along workout at your level, at home or in the gym.</span></div>
+        <div class="ch-card"><b>5</b><span class="k">Fuel</span><span>A simple daily nutrition action from your weekly guide.</span></div>
+        <div class="ch-card"><b>4</b><span class="k">Mind</span><span>A short mindset practice for the days you don&rsquo;t feel like it.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var early=Date.now()<Date.parse('2026-12-16T05:59:59Z'),close=Date.now()<Date.parse('2027-01-04T05:59:59Z');
+function s(k,v){document.querySelectorAll('[data-ch="'+k+'"]').forEach(function(e){e.textContent=v;});}
+s('price',early?'$67':'$97');
+s('note',early?'Early bird ends Dec 15, then $97 \u00b7 Founding class limited to 40 women':(close?'Founding class limited to 40 women \u00b7 Doors close Sun Jan 3':'Join the waitlist for the next class'));})();
+</script>
 
 <section>
   <div class="wrap coach">
@@ -195,6 +224,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=20261016c" defer></script>
+<script src="assets/site.js?v=20261208a" defer></script>
 </body>
 </html>
