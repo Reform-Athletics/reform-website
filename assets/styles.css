@@ -668,3 +668,15 @@ header.site{position:sticky;top:0;z-index:60}
 .jmeta b{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.25;color:var(--ivory)}
 .jmeta span:last-child{color:var(--muted);font-size:.9rem}
 @media (max-width:900px){.jgrid{grid-template-columns:1fr}}
+
+/* ---------- Home: statement card ---------- */
+.statement{position:relative;margin:56px auto 0;max-width:860px;padding:54px 48px 44px;border-radius:20px;text-align:center;border:1px solid rgba(192,138,120,.28);
+ background:radial-gradient(120% 140% at 50% 0,rgba(66,48,44,.55),rgba(14,13,14,.96) 70%);box-shadow:0 40px 80px -48px rgba(192,138,120,.5)}
+.statement figcaption{font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-bottom:22px}
+.statement blockquote{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.4;color:var(--ivory)}
+.statement .rule{display:block;width:52px;height:1px;margin:28px auto 0;background:var(--rose)}
+.statement+.principles{margin-top:40px;text-align:left}
+@media (max-width:600px){.statement{padding:40px 24px 34px}}
+
+.home-hero .chips{max-width:440px}
+@media (max-width:900px){.home-hero .chips{max-width:none}}
