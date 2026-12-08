@@ -512,11 +512,21 @@ const NUT={none:"This service does not include nutrition coaching.",general:"Thi
 // Where the client-facing copy of this page lives, and the n8n webhook that receives submissions.
 const CONFIG={
   clientBase:"https://reformathletics.net/onboarding/",
-  webhook:"https://n8n.crm.reformathletics.net/webhook/client-onboarding",
-  coachKey:"ws6gx2bGOoWODj1B"   // opens the plan builder on the live site: /onboarding/?coach=KEY
+  webhook:"https://n8n.crm.reformathletics.net/webhook/client-onboarding"
 };
 const PARAMS=new URLSearchParams(location.search);
-const COACH=PARAMS.get("coach")===CONFIG.coachKey;
+// Coach mode: the coach key is never written in this page (the site's code is public).
+// Open /onboarding/?coach once and enter the key, or use /onboarding/?coach=KEY; it is saved on
+// that device only and taken out of the address bar. n8n checks the key before it sends anything.
+const COACH_KEY=(()=>{
+  if(!PARAMS.has("coach")) return "";
+  let k=(PARAMS.get("coach")||"").trim();
+  try{ if(k) localStorage.setItem("ra_coach_key",k); else k=localStorage.getItem("ra_coach_key")||""; }catch{}
+  if(!k){ k=(prompt("Coach key")||"").trim(); try{ if(k) localStorage.setItem("ra_coach_key",k); }catch{} }
+  if(PARAMS.get("coach")){ const q=new URLSearchParams(location.search); q.delete("coach"); const rest=q.toString(); history.replaceState(null,"",location.pathname+"?coach"+(rest?"&"+rest:"")+location.hash); }
+  return k;
+})();
+const COACH=!!COACH_KEY;
 const CLIENT=!COACH&&(PARAMS.has("p")||PARAMS.has("intake")||PARAMS.has("waiver")||/(^|\.)reformathletics\.net$/.test(location.hostname));
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,"+").replace(/_/g,"/")))));
@@ -961,8 +971,9 @@ $("#sendAgr").addEventListener("click",async()=>{
   btn.disabled=true; btn.textContent="Sending…";
   try{
     const res=await fetch(CONFIG.webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-      kind:"issue",key:CONFIG.coachKey,planId:o.id,plan:o,link,name:S.fullName,email:S.email,
+      kind:"issue",key:COACH_KEY,planId:o.id,plan:o,link,name:S.fullName,email:S.email,
       service:r?r.sv.l:"",total:r&&r.total!=null?r.total:null,per:r?r.per:"",planMd:planMarkdown()})});
+    if(res.status===401||res.status===403){ try{localStorage.removeItem("ra_coach_key");}catch{} btn.disabled=false; btn.textContent="Send agreement to client"; copyText(link,"Coach key not accepted. Link copied instead. Reopen /onboarding/?coach to enter the key again."); return; }
     if(!res.ok) throw new Error(res.status);
     btn.textContent="Sent ✓"; toast("Agreement sent to "+S.email);
   }catch{ btn.disabled=false; btn.textContent="Send agreement to client"; copyText(link,"Couldn't send. Link copied instead, paste it to the client."); }
@@ -979,7 +990,7 @@ $("#submitBtn").addEventListener("click",async()=>{
   try{
     const state={...S}; Object.keys(state).forEach(k=>{ if(k.startsWith("_")) delete state[k]; });
     const res=await fetch(CONFIG.webhook,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-      kind:AO?"agreement":WO?"waiver":(PLAN?"full":"intake"),planId:PLAN&&PLAN.id||null,
+      kind:AO?"agreement":WO?"waiver":(PLAN?"full":"intake"),planId:PLAN&&PLAN.id||null,plan:PLAN||null,
       submittedAt:new Date().toISOString(),name:S.fullName,email:S.email,phone:S.phone,
       service:WO?"Group fitness (waiver only)":r?r.sv.l:"Intake and waiver only",total:r&&r.total!=null?r.total:null,
       clientFile:clientFile(),signedHtml:signedHTML(),state})});
