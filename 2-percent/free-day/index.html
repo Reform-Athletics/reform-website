@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Invest 2% in Yourself, Free for One Day | Reform Athletics</title>
-<meta name="description" content="Try one day of the New Year 2% Challenge, free. 29 minutes: a 20-minute follow-along workout, one food focus and one mindset question, with coach Priscilla Claude.">
-<meta property="og:title" content="Try a Free 2% Day | Reform Athletics">
-<meta property="og:description" content="One free day of the New Year 2% Challenge. 29 minutes, at home or in the gym.">
+<title>Do a Free 2% Day Live With Me | Reform Athletics</title>
+<meta name="description" content="Do a free 2% Day live on Zoom with coach Priscilla Claude, Mon Dec 14 or Tue Dec 15, 6:00 am or 7:30 pm CT. 29 minutes: the workout together, the day's fuel focus and a mindset check.">
+<meta property="og:title" content="Do a Free 2% Day Live With Me | Reform Athletics">
+<meta property="og:description" content="Live on Zoom, Mon Dec 14 &amp; Tue Dec 15. 29 minutes, at home, no gym needed.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://reformathletics.net/2-percent/media/share-2pct.jpg">
 <meta property="og:image:width" content="1080">
@@ -366,6 +366,11 @@ fbq('track','PageView');
 .fd-what{color:var(--ink)}.fd-what h2{color:var(--ink)}.fd-what .grid p{color:var(--soft)}
 .fd-next li{color:rgba(243,242,240,.78)}
 .try.fd form{color:var(--ink)}
+.try.fd .live-done{color:var(--ink);background:var(--ivory,#f3f2f0);border-radius:18px;padding:24px}
+.live-done h2{margin:0 0 6px}.live-slots{display:grid;gap:10px;margin:16px 0}
+.live-slots a{display:block;padding:14px 16px;border:1.5px solid var(--copper-d);border-radius:12px;color:inherit;text-decoration:none;font-size:15px;line-height:1.35}
+.live-slots a b{display:block;font-size:17px}.live-slots a.on{background:var(--copper-d);color:#fff}
+.ld-zoom{font-size:15px;margin:0 0 18px}.ld-zoom a{color:var(--copper-d);font-weight:600}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d8d4a5a-0c23-4961-a37e-c6823e80f648"></script>
 </head>
@@ -384,22 +389,29 @@ fbq('track','PageView');
 <section class="fd-hero">
 <div class="wrap">
 <div>
-<p class="kicker">Free · 29 minutes · At home or in the gym</p>
-<h1>Invest <em>2%</em> in yourself.<br>For one day.</h1>
-<p class="lead">One day of exactly what the New Year 2% Challenge feels like. 29 minutes. If it fits your life, you'll know.</p>
+<p class="kicker" id="fdKicker">Free · Live on Zoom · 29 minutes</p>
+<h1 id="fdH1">Do your 2% Day <em>live</em> with me.</h1>
+<p class="lead" id="fdLead">Monday, Dec 14 or Tuesday, Dec 15 &middot; <b>6:00 am or 7:30 pm CT</b>. We do the workout together, then the day's fuel focus and a mindset check. At home, no gym needed.</p>
 <div class="byline"><img src="/2-percent/media/priscilla-avatar.webp" width="60" height="60" alt="Priscilla, your coach"><p>Coached by <b>Priscilla</b>, Army officer and mom, for women who are done starting over.</p></div>
 </div>
 <div class="try fd" id="start">
 <form id="tryForm" method="get" action="/2-percent/free-day/" novalidate>
-<h2>Invest your 2% today</h2>
-<p class="formsub">It opens right away. Do it today or tomorrow, whenever your 29 minutes are.</p>
+<h2 id="fdFormH">Save your free spot</h2>
+<p class="formsub" id="fdFormSub">Pick your class on the next screen. Can't make it live? You'll also get your 2% Day to do on your own.</p>
 <label for="tryName">First name</label><input id="tryName" name="name" autocomplete="given-name" required>
 <label for="tryEmail">Email</label><input id="tryEmail" name="email" type="email" autocomplete="email" required>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<button class="btn" type="submit">Invest my 2% today <span class="ar" aria-hidden="true">&rarr;</span></button>
+<button class="btn" type="submit" id="fdBtn">Save my spot <span class="ar" aria-hidden="true">&rarr;</span></button>
 <p class="fine">You'll also get a few emails from me about the challenge. Unsubscribe anytime.</p>
 <p class="err" id="tryErr" role="alert"></p>
 </form>
+<div class="live-done" id="liveDone" hidden>
+<h2>You're in<span id="ldName"></span>! 🖤</h2>
+<p class="formsub">Tap the class you'll join to add it to your calendar.</p>
+<div class="live-slots" id="liveSlots"></div>
+<p class="ld-zoom" id="ldZoom"></p>
+<a class="btn" id="ldDay" href="#">Can't make it live? Start my 2% Day now <span class="ar" aria-hidden="true">&rarr;</span></a>
+</div>
 </div>
 </div>
 </section>
@@ -421,11 +433,11 @@ fbq('track','PageView');
 <p class="kicker">Then what?</p>
 <h2>Like it? There are 7 weeks of them.</h2>
 <ol>
-<li>Do your free 2% Day, whenever it fits.</li>
+<li id="fdStep1">Do your free 2% Day live with me, or on your own whenever it fits.</li>
 <li>The New Year 2% Challenge runs Jan 4 – Feb 21: 7 weeks of 2% Days, coached by me, with a small group of women doing it with you.</li>
 <li>The founding class is 40 women. Early bird is $67 until Dec 15, then $97.</li>
 </ol>
-<a class="btn" href="#start">Invest my 2% today <span class="ar" aria-hidden="true">&rarr;</span></a>
+<a class="btn" href="#start" id="fdBtn2">Save my free spot <span class="ar" aria-hidden="true">&rarr;</span></a>
 <p style="margin-top:16px;font-size:15px"><a href="/2-percent/" style="color:var(--copper-d)" id="seeChallenge">Already sure? See the full challenge &rarr;</a></p>
 </div>
 </section>
@@ -438,6 +450,35 @@ fbq('track','PageView');
 var sent={},queue=[];function flush(){if(!window.umami)return;while(queue.length){var x=queue.shift();try{umami.track(x[0],x[1]);}catch(e){}}}
 function t(n,d){if(sent[n])return;sent[n]=1;queue.push([n,d]);flush();}
 var tries=0,iv=setInterval(function(){flush();if(window.umami||++tries>40)clearInterval(iv);},500);
+// ---- Live 2% Day classes (Dec 14 & 15). Paste the Zoom link into ZOOM when it's ready. ----
+var ZOOM='';
+var SLOTS=[['Mon Dec 14','6:00 am CT','20261214T120000Z','20261214T124000Z'],['Mon Dec 14','7:30 pm CT','20261215T013000Z','20261215T021000Z'],
+ ['Tue Dec 15','6:00 am CT','20261215T120000Z','20261215T124000Z'],['Tue Dec 15','7:30 pm CT','20261216T013000Z','20261216T021000Z']];
+var LIVE_ENDS=Date.UTC(2026,11,16,2,10);
+var live=Date.now()<LIVE_ENDS;
+if(!live){ // classes are over: back to the on-your-own free day
+ var set=function(id,h){var el=document.getElementById(id);if(el)el.innerHTML=h;};
+ set('fdKicker','Free · 29 minutes · At home or in the gym');set('fdH1','Invest <em>2%</em> in yourself.<br>For one day.');
+ set('fdLead','One day of exactly what the New Year 2% Challenge feels like. 29 minutes. If it fits your life, you\'ll know.');
+ set('fdFormH','Invest your 2% today');set('fdFormSub','It opens right away. Do it today or tomorrow, whenever your 29 minutes are.');
+ set('fdBtn','Invest my 2% today <span class="ar" aria-hidden="true">&rarr;</span>');set('fdBtn2','Invest my 2% today <span class="ar" aria-hidden="true">&rarr;</span>');
+ set('fdStep1','Do your free 2% Day, whenever it fits.');document.title='Invest 2% in Yourself, Free for One Day | Reform Athletics';
+}
+function utc(s){return Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(9,11),+s.slice(11,13));}
+function showLive(name,dayUrl){
+ var box=document.getElementById('liveDone'),sl=document.getElementById('liveSlots');
+ document.getElementById('ldName').textContent=name?', '+name:'';
+ var now=Date.now();
+ SLOTS.forEach(function(x){if(utc(x[3])<now)return;
+  var a=document.createElement('a');a.target='_blank';a.rel='noopener';
+  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Live 2% Day with Priss')+'&dates='+x[2]+'/'+x[3]+'&details='+encodeURIComponent((ZOOM?'Join on Zoom: '+ZOOM+'\n\n':'Priss will email you the Zoom link before class.\n\n')+'29 minutes, at home. Have water and a little space to move.');
+  a.innerHTML='<b>'+x[0]+' &middot; '+x[1]+'</b>Add to my calendar';
+  a.addEventListener('click',function(){[].forEach.call(sl.children,function(c){c.classList.remove('on');});a.classList.add('on');t('fd-live-pick',{ad:ad,slot:x[0]+' '+x[1]});});
+  sl.appendChild(a);});
+ document.getElementById('ldZoom').innerHTML=ZOOM?'Zoom link: <a href="'+ZOOM+'" target="_blank" rel="noopener">join here</a>.':'I\'ll email you the Zoom link before class.';
+ var d=document.getElementById('ldDay');if(dayUrl){d.href=dayUrl;d.addEventListener('click',function(){t('fd-live-ownday',{ad:ad});});}else d.hidden=true;
+ f.hidden=true;box.hidden=false;t('fd-live-shown',{ad:ad});try{box.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){}
+}
 var q=new URLSearchParams(location.search),ad=(q.get('utm_content')||'organic').slice(0,60);
 window.addEventListener('error',function(e){t('fd-js-error',{ad:ad,m:String(e.message||'').slice(0,80)});});
 t('fd-view',{ad:ad});
@@ -449,13 +490,14 @@ var busy=false;
 function signUp(name,email,how){
  if(busy)return;err.textContent='';
  if(!name||!/^\S+@\S+\.\S+$/.test(email)){err.textContent='Add your first name and email.';t('fd-invalid',{ad:ad});return;}
- busy=true;var b=f.querySelector('button');b.disabled=true;var label=b.innerHTML;b.innerHTML='Opening your 2% Day&hellip;';
+ busy=true;var b=f.querySelector('button');b.disabled=true;var label=b.innerHTML;b.innerHTML=live?'Saving your spot&hellip;':'Opening your 2% Day&hellip;';
  t('fd-submit-try',{ad:ad,how:how});
  var src=((q.get('utm_source')||'site')+'-fd').slice(0,40);
  // text/plain keeps this a "simple" request (no CORS preflight), which in-app browsers handle more reliably
  fetch('https://coach.reformathletics.net/api/2percent/try',{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},body:JSON.stringify({name:name,email:email,website:(f.elements.website&&f.elements.website.value)||'',src:src})})
  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Something went wrong. Try again.');return d;});})
  .then(function(d){t('fd-submit',{ad:ad,how:how});if(window.fbq){fbq('track','Lead',{content_name:'2% Day'});}
+  if(live){showLive(name,d.url);return;}
   if(d.url){setTimeout(function(){location.href=d.url;},300);}else{b.innerHTML='You&rsquo;re in. Check your email.';}})
  .catch(function(x){busy=false;b.disabled=false;b.innerHTML=label;var m=String(x&&x.message||x);t('fd-submit-error',{ad:ad,m:m.slice(0,80)});
   err.textContent=/fetch|load failed|network/i.test(m)?'Connection hiccup. Tap the button again.':m;});
