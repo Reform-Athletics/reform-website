@@ -452,7 +452,8 @@ var sent={},queue=[];function flush(){if(!window.umami)return;while(queue.length
 function t(n,d){if(sent[n])return;sent[n]=1;queue.push([n,d]);flush();}
 var tries=0,iv=setInterval(function(){flush();if(window.umami||++tries>40)clearInterval(iv);},500);
 // ---- Live 2% Day classes (Dec 14 & 15). Paste the Zoom link into ZOOM when it's ready. ----
-var ZOOM='';
+var ZOOM_AM='https://us05web.zoom.us/j/85657574603?pwd=cOpSRUE8jxjYJ25prSx8WQckE3r9JQ.1',ZOOM_PM='https://us05web.zoom.us/j/89717273523?pwd=WDq4nMNl9KlMbbRqkjWWFaQejmTqqn.1';
+var ZOOM=ZOOM_AM||ZOOM_PM;
 // Class days (Central time): Mon/Tue/Thu/Fri Dec 14 – Jan 1, no Christmas Day. Each day: 6:00 am and 7:30 pm CT (CST = UTC-6).
 var DAYS=['2026-12-14','2026-12-15','2026-12-17','2026-12-18','2026-12-21','2026-12-22','2026-12-24','2026-12-28','2026-12-29','2026-12-31','2027-01-01'];
 var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -460,7 +461,7 @@ function z(n){return (n<10?'0':'')+n;}
 function stamp(ms){var d=new Date(ms);return d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z';}
 var SLOTS=[];DAYS.forEach(function(ds){var y=+ds.slice(0,4),m=+ds.slice(5,7)-1,dd=+ds.slice(8,10),wd=WD[new Date(Date.UTC(y,m,dd)).getUTCDay()];
  var label=wd+' '+MO[m]+' '+dd+(ds==='2027-01-01'?' · Start your year':'');
- [[12,0,'6:00 am CT'],[25,30,'7:30 pm CT']].forEach(function(h){var st=Date.UTC(y,m,dd,h[0],h[1]);SLOTS.push([label,h[2],stamp(st),stamp(st+40*60000),st]);});});
+ [[12,0,'6:00 am CT'],[25,30,'7:30 pm CT']].forEach(function(h){var st=Date.UTC(y,m,dd,h[0],h[1]);SLOTS.push([label,h[2],stamp(st),stamp(st+40*60000),st,h[0]===12?ZOOM_AM:ZOOM_PM]);});});
 var LIVE_ENDS=SLOTS[SLOTS.length-1][4]+40*60000;
 var live=Date.now()<LIVE_ENDS;
 if(live){var nx=SLOTS.filter(function(x){return x[4]+40*60000>Date.now();})[0];var ne=document.getElementById('fdNext');if(nx&&ne){ne.textContent='Next class: '+nx[0]+' · '+nx[1];ne.hidden=false;}}
@@ -479,11 +480,11 @@ function showLive(name,dayUrl){
  var now=Date.now();
  SLOTS.filter(function(x){return utc(x[3])>=now;}).slice(0,4).forEach(function(x){
   var a=document.createElement('a');a.target='_blank';a.rel='noopener';
-  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Live 2% Day with Priss')+'&dates='+x[2]+'/'+x[3]+'&details='+encodeURIComponent((ZOOM?'Join on Zoom: '+ZOOM+'\n\n':'Priss will email you the Zoom link before class.\n\n')+'29 minutes, at home. Have water and a little space to move.');
+  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Live 2% Day with Priss')+'&dates='+x[2]+'/'+x[3]+(x[5]?'&location='+encodeURIComponent(x[5]):'')+'&details='+encodeURIComponent((x[5]?'Join on Zoom: '+x[5]+'\n\n':'Priss will email you the Zoom link before class.\n\n')+'29 minutes, at home. Have water and a little space to move.');
   a.innerHTML='<b>'+x[0]+' &middot; '+x[1]+'</b>Add to my calendar';
   a.addEventListener('click',function(){[].forEach.call(sl.children,function(c){c.classList.remove('on');});a.classList.add('on');t('fd-live-pick',{ad:ad,slot:x[0]+' '+x[1]});});
   sl.appendChild(a);});
- document.getElementById('ldZoom').innerHTML=ZOOM?'Zoom link: <a href="'+ZOOM+'" target="_blank" rel="noopener">join here</a>.':'I\'ll email you the Zoom link before class.';
+ document.getElementById('ldZoom').innerHTML=ZOOM?'Your Zoom links: <a href="'+ZOOM_AM+'" target="_blank" rel="noopener">6:00 am class</a> &middot; <a href="'+ZOOM_PM+'" target="_blank" rel="noopener">7:30 pm class</a>. They\'re also in your calendar invite.':'I\'ll email you the Zoom link before class.';
  var d=document.getElementById('ldDay');if(dayUrl){d.href=dayUrl;d.addEventListener('click',function(){t('fd-live-ownday',{ad:ad});});}else d.hidden=true;
  f.hidden=true;box.hidden=false;t('fd-live-shown',{ad:ad});try{box.scrollIntoView({behavior:'smooth',block:'start'});}catch(x){}
 }
