@@ -214,7 +214,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var
         <div class="q"><label for="cancelHrs">Cancellation notice (hours)</label><input type="number" min="0" id="cancelHrs" name="cancelHrs" value="24"></div>
         <div class="q"><label for="pkgDays">Package sessions expire after (days)</label><input type="number" min="1" id="pkgDays" name="pkgDays" value="45"></div>
         <div class="q"><label for="lateMin">Late arrival grace (minutes)</label><input type="number" min="0" id="lateMin" name="lateMin" value="15"></div>
-        <div class="q"><label for="cancelDays">Monthly plan cancellation notice (days)</label><input type="number" min="0" id="cancelDays" name="cancelDays" value="7"></div>
+        <div class="q"><label for="cancelDays">Monthly plan cancellation notice (days)</label><input type="number" min="0" id="cancelDays" name="cancelDays" placeholder="3 online, 7 in person"></div>
       </div>
     </details>
   </div>
@@ -232,6 +232,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var
 
     <h3>1. Services</h3>
     <p>Reform Athletics will provide <span class="fill" data-fill="service">the selected service</span> as described in the plan summary above. <span data-fill="svcDesc"></span> All programming is custom-built for Client; no templates are used.</p>
+    <p data-show="coaching"><b>Coach's commitments.</b> Coach will deliver Client's program on schedule, hold the check-ins included in Client's plan, review Client's logged workouts and progress, reply to Client's messages within 1 business day, adjust the program based on Client's feedback and progress, and reach out when Client's participation drops.</p>
 
     <h3>2. Investment and payment</h3>
     <p><span data-fill="payClause"></span> Payments are processed securely through Stripe. Services begin once payment is received.</p>
@@ -250,20 +251,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var
 
     <h3>5. Client responsibilities</h3>
     <p>Client agrees to provide complete and accurate health information, to update Coach promptly about any change in health, injury, medication or pregnancy status, and to stop exercising and tell Coach immediately if they feel pain, dizziness, shortness of breath or discomfort. For in-home sessions, Client agrees to provide a safe, clear training space, to secure pets during sessions, and confirms that any equipment Client owns is in safe working condition.</p>
+    <div data-show="coaching">
+    <p><b>Taking part in coaching.</b> Client also agrees to take an active part in coaching: to make a consistent effort to complete the agreed workouts (or the shorter versions provided), to log workouts and any agreed nutrition tracking, weigh-ins and measurements in the client app, to attend the check-ins included in Client's plan, and to tell Coach when something gets in the way. Perfect adherence is not expected. Client's specific commitments are set together with Coach for each programming block and shown in the client app.</p>
+    <div class="ini"><input type="text" maxlength="4" data-ini="participation" aria-label="Initials for taking part in coaching"> Client initials</div>
+    </div>
 
     <h3>6. Results</h3>
     <p>Results depend on many factors, including consistency, nutrition, sleep, stress, genetics and health history. Reform Athletics does not guarantee any specific result, including weight loss or body composition change.</p>
+    <p data-show="coaching">Each progress review looks at both Client's participation and Coach's delivery. If participation or logged data is too limited to judge whether the program is working, the review will say so, and the next step will be to address participation before making major program changes.</p>
 
     <h3>7. Privacy</h3>
     <p>Reform Athletics keeps Client's personal and health information confidential and uses it only to design and deliver Client's program. It will not be sold or shared without Client's permission, except where required by law or in an emergency.</p>
 
     <h3>8. Ending this agreement</h3>
-    <p>Either party may end this Agreement with written notice (email or text). Payments for sessions already delivered, expired package sessions, and the current paid month are non-refundable. Coach may end services immediately if Client's health or conduct makes training unsafe, in which case unused prepaid package sessions will be refunded on a pro-rated basis.</p>
+    <p>Either party may end this Agreement with written notice (email or text). Payments for sessions already delivered, expired package sessions, and the current paid month are non-refundable. Coach may end services immediately if Client's health or conduct makes training unsafe, in which case unused prepaid package sessions, or the unused portion of the current paid month, will be refunded on a pro-rated basis.</p>
+    <p data-show="coaching"><b>Coaching reassessment.</b> If Client's participation stays well below the agreed commitments for about four weeks, Coach may schedule a reassessment to review goals and barriers and agree on revised commitments, a different plan, or a pause. If coaching is no longer a good fit, either party may end this Agreement as described above.</p>
 
     <p data-show="founding"><b>Founding client rate.</b> As a founding client, Client's rate for this service is locked at <span class="fill" data-fill="lockedRate"></span> for as long as Client's membership or package remains continuous. If Client's membership or package ends, Client may restart at this founding rate within 30 days of the end date. After 30 days, Reform Athletics' then-current rates apply.</p>
 
     <h3>9. General</h3>
     <p>This Agreement, together with the Liability Waiver and Release, is the entire agreement between the parties and may be changed only in writing. It is governed by the laws of the State of Tennessee. If any part is found unenforceable, the rest remains in effect. Both parties agree that electronic signatures on this Agreement are legally binding.</p>
+    <p class="ver" style="color:var(--muted);font-size:13px">Agreement version <span data-fill="agrVersion"></span></p>
   </div>
 
   <div class="sign">
@@ -481,8 +489,8 @@ const INTAKE=[
 const SVC=[
  {g:"Online coaching",items:[
   {id:"on_basic",l:"Online Coaching: Basic",price:179,unit:"month",nut:"none",desc:"Custom online programming with new programming about every 4 weeks.",checkins:""},
-  {id:"on_std",l:"Online Coaching: Standard",price:249,unit:"month",nut:"general",desc:"Custom online programming with new programming about every 4 weeks, general nutrition guidance, and 2 check-ins per month.",checkins:"2 per month"},
-  {id:"on_prem",l:"Online Coaching: Premium",price:349,unit:"month",nut:"custom",desc:"Custom online programming with new programming about every 4 weeks, a fully custom meal and supplement plan, and weekly check-ins.",checkins:"Weekly"},
+  {id:"on_std",l:"Online Coaching: Standard",price:249,unit:"month",nut:"general",desc:"Custom online programming with new programming about every 4 weeks, general nutrition guidance (general macro targets and meal guidance), and 2 check-ins per month.",checkins:"2 per month"},
+  {id:"on_prem",l:"Online Coaching: Premium",price:349,unit:"month",nut:"custom",desc:"Custom online programming with new programming about every 4 weeks, a fully custom meal and supplement plan with meal-by-meal macro targets and guidance, and weekly check-ins.",checkins:"Weekly"},
  ]},
  {g:"Hybrid coaching",items:[
   {id:"hy_std",l:"Hybrid: Standard + in-person",price:249,unit:"month",nut:"general",hybrid:1,desc:"Standard online coaching plus a set number of in-person sessions each month at the bundled hybrid rate.",checkins:"2 per month"},
@@ -506,7 +514,13 @@ const SVC=[
 ];
 const HYRATE={hy_std:{gym:120,home:140},hy_prem:{gym:120,home:140}};
 const SVCMAP={};SVC.forEach(g=>g.items.forEach(i=>SVCMAP[i.id]=i));
-const NUT={none:"This service does not include nutrition coaching.",general:"This service includes general nutrition guidance.",custom:"This service includes a fully custom meal and supplement plan."};
+const NUT={none:"This service does not include nutrition coaching.",general:"This service includes general nutrition guidance, such as general macro targets and meal guidance.",custom:"This service includes a fully custom meal and supplement plan, with meal-by-meal macro targets and guidance."};
+// Bump when the agreement wording changes. Sent with every submission and printed on the signed copy.
+const AGREEMENT_VERSION="2026-12-08";
+// Monthly plan cancellation notice: 3 days for online coaching, 7 for anything with in-person sessions.
+const ONLINE_IDS=["on_basic","on_std","on_prem"];
+const defCancelDays=sv=>sv&&ONLINE_IDS.includes(sv.id)?"3":"7";
+const isCoaching=sv=>!!(sv&&sv.checkins!==undefined);
 
 /* ---------------- MODE ---------------- */
 // Where the client-facing copy of this page lives, and the n8n webhook that receives submissions.
@@ -693,13 +707,13 @@ function render(){
   const F={
     name:nm||null, startDate:S.startDate?fmtDate(S.startDate):null, service:sv?sv.l:null,
     svcDesc:sv?sv.desc:"", payClause:payClause(r), nutritionClause:nutritionClause(r),
-    cancelHrs:S.cancelHrs||"24", lateMin:S.lateMin||"15", pkgDays:S.pkgDays||"45", cancelDays:S.cancelDays||"7",
+    cancelHrs:S.cancelHrs||"24", lateMin:S.lateMin||"15", pkgDays:S.pkgDays||"45", cancelDays:S.cancelDays||defCancelDays(sv),agrVersion:AGREEMENT_VERSION,
     emergency:em||null, lockedRate:r?r.lockedRate:""
   };
   $$("[data-fill]").forEach(el=>{ const v=F[el.dataset.fill]; if(v!=null&&v!=="") el.textContent=v; else if(el.dataset.orig!==undefined) el.textContent=el.dataset.orig; });
   $$("[data-show]").forEach(el=>{
     const k=el.dataset.show;
-    el.hidden=!(k==="package"?sv&&sv.pkg:k==="monthly"?r&&r.recurring:k==="founding"?S.founding&&sv:false);
+    el.hidden=!(k==="package"?sv&&sv.pkg:k==="monthly"?r&&r.recurring:k==="founding"?S.founding&&sv:k==="coaching"?isCoaching(sv):false);
   });
   $$("[data-ini]").forEach(i=>i.classList.toggle("ok",i.value.trim().length>=2));
   updateSteps();
@@ -728,6 +742,7 @@ $("#service").addEventListener("change",()=>{
     S.price=sv.price??""; S.qty=sv.qty?1:undefined; S.people=1;
     if(sv.hybrid){ S.hyType="gym"; S.hyCount=4; S.hyBase=HYRATE[sv.id].gym; }
     if(sv.checkins!==undefined) S.checkins=sv.checkins;
+    S.cancelDays=defCancelDays(sv); const cd=$("#cancelDays"); if(cd) cd.value=S.cancelDays;
     if(!sv.meal) S.addMeal=false;
     // nutrition auto-sync to intake
     S.includeNutrition=sv.nut!=="none"?"Yes":"No";
@@ -783,7 +798,7 @@ function missingIntake(){
 const AGR_INI=["pay","cancel","nutrition"], W_INI=["risk","health","release","location","nutritionW","emergencyI"];
 function missingAgreement(){
   const m=[]; if(!S.service) m.push("Service"); if(!S.startDate) m.push("Start date");
-  if(AGR_INI.some(k=>!(S["ini_"+k]||"").trim())) m.push("All initials");
+  if([...AGR_INI,...(isCoaching(SVCMAP[S.service])?["participation"]:[])].some(k=>!(S["ini_"+k]||"").trim())) m.push("All initials");
   if(!(S.agrName||"").trim()) m.push("Client name"); if(!SIG.clientAgreement) m.push("Client signature"); if(!CLIENT&&!SIG.coach) m.push("Coach signature");
   return m;
 }
@@ -843,7 +858,7 @@ function planMarkdown(){
 }
 function clientFile(){
   const nm=S.fullName||"Client";
-  return `# Client file: ${nm}\n\nReform Athletics onboarding, completed ${new Date().toLocaleDateString("en-US",{dateStyle:"long"})}.\n\n## Plan purchased\n${planMarkdown()}\n## Nutrition\n- **Nutrition coaching in plan:** ${S.includeNutrition||"Not answered"}\n\n## Intake${intakeMarkdown()}\n\n## Consents\n- **Photo/video:** ${({yes:"Yes, may use for marketing",ask:"Ask each time",no:"No, keep private"})[S.media]||"Not answered"}\n- **Agreement signed:** ${STAMP.clientAgreement?new Date(STAMP.clientAgreement).toLocaleString():"No"}\n- **Waiver signed:** ${STAMP.clientWaiver?new Date(STAMP.clientWaiver).toLocaleString():"No"}\n`;
+  return `# Client file: ${nm}\n\nReform Athletics onboarding, completed ${new Date().toLocaleDateString("en-US",{dateStyle:"long"})}.\n\n## Plan purchased\n${planMarkdown()}\n## Nutrition\n- **Nutrition coaching in plan:** ${S.includeNutrition||"Not answered"}\n\n## Intake${intakeMarkdown()}\n\n## Consents\n- **Photo/video:** ${({yes:"Yes, may use for marketing",ask:"Ask each time",no:"No, keep private"})[S.media]||"Not answered"}\n- **Agreement signed:** ${STAMP.clientAgreement?new Date(STAMP.clientAgreement).toLocaleString()+" (version "+AGREEMENT_VERSION+")":"No"}\n- **Waiver signed:** ${STAMP.clientWaiver?new Date(STAMP.clientWaiver).toLocaleString():"No"}\n`;
 }
 function docClone(id){
   const n=$(id).cloneNode(true);
@@ -994,7 +1009,7 @@ $("#submitBtn").addEventListener("click",async()=>{
       kind:AO?"agreement":WO?"waiver":(PLAN?"full":"intake"),planId:PLAN&&PLAN.id||null,plan:PLAN||null,
       submittedAt:new Date().toISOString(),name:S.fullName,email:S.email,phone:S.phone,
       service:WO?"Group fitness (waiver only)":r?r.sv.l:"Intake and waiver only",total:r&&r.total!=null?r.total:null,
-      clientFile:clientFile(),signedHtml:signedHTML(),state})});
+      clientFile:clientFile(),signedHtml:signedHTML(),agreementVersion:AGREEMENT_VERSION,state})});
     if(!res.ok) throw new Error(res.status);
     btn.textContent="Submitted"; finMsg(WO?"Thank you! Your waiver is in and you're all set for class. You can download a copy for your records below.":"Thank you! Your forms are in. Priscilla will be in touch shortly with your next steps. You can download a copy for your records below.");
   }catch{ btn.disabled=false; btn.textContent="Submit to Reform Athletics"; finMsg("Your forms couldn't be sent. "+fallback); }
