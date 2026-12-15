@@ -506,6 +506,8 @@ function signUp(name,email,how){
  fetch('https://coach.reformathletics.net/api/2percent/try',{method:'POST',headers:{'content-type':'text/plain;charset=UTF-8'},body:JSON.stringify({name:name,email:email,website:(f.elements.website&&f.elements.website.value)||'',src:src})})
  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Something went wrong. Try again.');return d;});})
  .then(function(d){t('fd-submit',{ad:ad,how:how});if(window.fbq){fbq('track','Lead',{content_name:'2% Day'});}
+  // live classes: her own page opens at the class picker, so her pick is saved (and she gets the Zoom link by email)
+  if(live&&d.url){b.innerHTML='Opening the class list&hellip;';setTimeout(function(){location.href=d.url+'#live';},300);return;}
   if(live){showLive(name,d.url);return;}
   if(d.url){setTimeout(function(){location.href=d.url;},300);}else{b.innerHTML='You&rsquo;re in. Check your email.';}})
  .catch(function(x){busy=false;b.disabled=false;b.innerHTML=label;var m=String(x&&x.message||x);t('fd-submit-error',{ad:ad,m:m.slice(0,80)});
