@@ -96,3 +96,14 @@ window.chatwootSettings = { position: 'right', type: 'standard', launcherTitle: 
     if (d) b.innerHTML = d;
   }
 })();
+
+/* Skip link for keyboard and screen reader users */
+(function () {
+  var m = document.querySelector('main');
+  if (!m || document.querySelector('.skip')) return;
+  if (!m.id) m.id = 'main';
+  m.setAttribute('tabindex', '-1');
+  var a = document.createElement('a');
+  a.className = 'skip'; a.href = '#' + m.id; a.textContent = 'Skip to main content';
+  document.body.insertBefore(a, document.body.firstChild);
+})();
