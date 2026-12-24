@@ -732,3 +732,18 @@ header.site{position:sticky;top:0;z-index:60}
 
 .res-stats{display:grid;gap:24px}
 .res-stats .res-stat{padding:26px 28px}
+
+/* Results carousel */
+.rc{max-width:860px;margin:40px auto 0;text-align:left}
+.rc-stage{position:relative;display:grid}
+.rc-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;margin:0;display:flex;flex-direction:column;justify-content:center;min-height:300px}
+.rc-slide.on{opacity:1;visibility:visible}
+.rc-slide.res-stat{align-items:center;text-align:center}
+.rc-slide.res-stat b{font-size:4.2rem}
+.rc-slide.quote-card blockquote{font-size:1.2rem}
+.rc-dots{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.rc-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(243,242,240,.25);cursor:pointer;transition:.3s}
+.rc-dots button.on{background:var(--rose);transform:scale(1.25)}
+.rc-static .rc-stage{display:flex;flex-direction:column;gap:20px}
+.rc-static .rc-slide{opacity:1;visibility:visible;min-height:0}
+@media (max-width:620px){.rc-slide{min-height:420px}.rc-slide.res-stat b{font-size:3.2rem}.rc-slide.quote-card blockquote{font-size:1.05rem}}
