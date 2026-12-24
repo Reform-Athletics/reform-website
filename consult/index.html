@@ -78,18 +78,27 @@ input:focus,.btn:focus-visible,.clear:focus-visible{outline:2px solid var(--rose
   <section id="step2" hidden>
     <div class="card msg">
       <h2>Thank you for your interest in Reform Athletics!</h2>
-      <p>Based on the investment range you've selected, our upcoming digital training experience may be a great fit for you.</p>
-      <p>Our private coaching services are designed for individuals seeking a more personalized, hands-on level of support. We're also developing accessible training options through the Reform Athletics app.</p>
-      <p>We'd love to keep you informed as those options become available. You can join our early-access list below.</p>
-      <form id="wl" novalidate>
-        <label for="wlName">First name</label>
-        <input type="text" id="wlName" autocomplete="given-name" required>
-        <label for="wlEmail">Email</label>
-        <input type="email" id="wlEmail" autocomplete="email" required>
-        <button type="submit" class="btn" id="wlBtn">Join the Reform Athletics waitlist</button>
-        <p class="fine">You'll also get The Edit, my every-other-Sunday newsletter with early access, tips and app updates. Unsubscribe anytime.</p>
-        <p class="fine" id="wlMsg" aria-live="polite"></p>
-      </form>
+      <p>Private coaching is a bigger investment than the range you chose, so I don't want you to book a call that isn't the right fit yet. Here is where I'd start instead.</p>
+      <div id="offerChallenge" hidden>
+        <p><strong>The New Year 2% Challenge.</strong> A founding-class community challenge with a plan and accountability. Doors close Sunday, Jan 3.</p>
+        <a class="btn" id="chLink" href="/2-percent/">See the 2% Challenge</a>
+      </div>
+      <div id="offerBlueprint" hidden>
+        <p><strong>The Reform Blueprint.</strong> My step-by-step plan to start on your own for $49.</p>
+        <a class="btn" id="bpLink" href="#">Get the Blueprint, $49</a>
+      </div>
+      <details id="wlBox" style="margin-top:22px">
+        <summary class="fine" style="cursor:pointer">Or join the app early-access list</summary>
+        <form id="wl" novalidate>
+          <label for="wlName">First name</label>
+          <input type="text" id="wlName" autocomplete="given-name" required>
+          <label for="wlEmail">Email</label>
+          <input type="email" id="wlEmail" autocomplete="email" required>
+          <button type="submit" class="btn ghost" id="wlBtn">Join the Reform Athletics waitlist</button>
+          <p class="fine">You'll also get The Edit, my every-other-Sunday newsletter with early access, tips and app updates. Unsubscribe anytime.</p>
+          <p class="fine" id="wlMsg" aria-live="polite"></p>
+        </form>
+      </details>
       <a class="btn ghost" id="anyway" href="#">I'd still like to talk about private coaching</a>
     </div>
   </section>
@@ -100,6 +109,7 @@ input:focus,.btn:focus-visible,.clear:focus-visible{outline:2px solid var(--rose
   var CAL = "https://book.reformathletics.net/priss/free-consultation";
   var WAITLIST = "https://n8n.crm.reformathletics.net/webhook/waitlist-signup";
   var MIN_COACHING = 179;
+  var BLUEPRINT = ""; // $49 Blueprint checkout link; shown after the Jan 3 challenge close once set
   var STEPS = [25,50,75,100,125,150,179,200,250,300,350,400,500,600,750,1000,1250,1500,1800,2000,2500,3000,4000,5000];
   var r = document.getElementById("budget"), amt = document.getElementById("amount"),
       card = document.getElementById("sliderCard"), clear = document.getElementById("clear");
@@ -131,7 +141,11 @@ input:focus,.btn:focus-visible,.clear:focus-visible{outline:2px solid var(--rose
       document.getElementById("step1").hidden = true;
       document.getElementById("step2").hidden = false;
       window.scrollTo({top:0});
-      document.getElementById("wlName").focus();
+      var ch = Date.now() < Date.UTC(2027,0,4,6,0,0);
+      document.getElementById("offerChallenge").hidden = !ch;
+      document.getElementById("offerBlueprint").hidden = ch || !BLUEPRINT;
+      if (BLUEPRINT) document.getElementById("bpLink").href = BLUEPRINT;
+      if (!ch && !BLUEPRINT) document.getElementById("wlBox").open = true;
     } else location.href = calUrl();
   });
   document.getElementById("anyway").addEventListener("click", function(e){ e.preventDefault(); location.href = calUrl(); });

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css?v=20261208a">
+<link rel="stylesheet" href="assets/styles.css?v=20261223a">
 <script>(function(){try{if(sessionStorage.getItem('ra_intro')){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('ra_intro','1')}}catch(e){}})();</script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="6d8d4a5a-0c23-4961-a37e-c6823e80f648"></script>
 </head>
@@ -29,7 +29,7 @@
   <span class="w w3">Reformed.</span>
   <span class="w w4"><img src="assets/ra-mark.png" alt=""><em>Welcome to Reform Athletics</em></span>
 </div>
-<div class="banner">Now booking clients across Spring Hill &amp; Middle Tennessee. <a href="https://book.reformathletics.net/priss">Book a free consult</a></div>
+<div class="banner" id="topBanner" data-default="Now booking clients across Spring Hill &amp; Middle Tennessee. <a href=&quot;https://book.reformathletics.net/priss&quot;>Book a free consult</a>">New Year 2% Challenge &middot; founding class &middot; doors close Jan 3. <a href="/2-percent/">Join the challenge</a></div>
 <header class="site">
   <div class="nav">
     <a class="logo" href="/" aria-label="Reform Athletics home"><img src="assets/ra-logo.png" alt="Reform Athletics"></a>
@@ -37,6 +37,9 @@
     <label class="menu-toggle" for="menu-check" aria-label="Open menu">&#9776;</label>
     <nav class="nav-links" aria-label="Main">
       <a href="/" class="active">Home</a>
+      <a class="m-only" href="/online-coaching.html">The Standard</a>
+      <a class="m-only" href="/training.html">In-Person</a>
+      <a class="m-only" href="/client-stories.html">Results</a>
       <div class="dd">
         <a href="/training.html">Training</a>
         <div class="dd-menu">
@@ -84,12 +87,15 @@
 
 <section id="proof">
   <div class="wrap center">
-    <div class="eyebrow reveal">In Her Words</div>
-    <h2 class="title reveal">From a Reform client.</h2>
-    <figure class="quote-card reveal">
-      <blockquote>Priscilla is great!! Enjoy her attention to detail especially considering my old injury. She offered workout modifications and checked in regularly. The plan is great. I&rsquo;ve lost 10lbs so far and am working to work 20 more off. The biggest challenge was the meal plan (eating 3xs a day) but I&rsquo;ve gotten more consistent. I miss sometimes and she encourages me to keep going and just pick up where I left off.</blockquote>
-      <figcaption class="who"><div class="av">D</div><div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Demetrice M. &middot; Google review &middot; Individual results vary.</div></figcaption>
-    </figure>
+    <div class="eyebrow reveal">Results</div>
+    <h2 class="title reveal">What it looks like when the plan fits her life.</h2>
+    <div class="res-grid">
+      <a class="res-stat reveal" href="/client-stories.html"><b>About 15 lbs</b><span>in 6 weeks, hybrid coaching, Starbucks breakfast still on the menu</span><em>Read her story</em></a>
+      <figure class="quote-card reveal">
+        <blockquote>Priscilla is great!! Enjoy her attention to detail especially considering my old injury. She offered workout modifications and checked in regularly. The plan is great. I&rsquo;ve lost 10lbs so far and am working to work 20 more off. The biggest challenge was the meal plan (eating 3xs a day) but I&rsquo;ve gotten more consistent. I miss sometimes and she encourages me to keep going and just pick up where I left off.</blockquote>
+        <figcaption class="who"><div class="av">D</div><div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>Demetrice M. &middot; Google review &middot; Individual results vary.</div></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -103,17 +109,49 @@
   </div>
 </section>
 
-<section id="ways-to-train">
+<section id="the-standard" class="std-offer">
   <div class="wrap">
     <div class="center">
-      <div class="eyebrow reveal">Ways to Train</div>
-      <h2 class="title reveal">Three ways to work with me.</h2>
+      <div class="eyebrow reveal">The Reform Standard</div>
+      <h2 class="title reveal">Twelve weeks to a standard you keep.</h2>
+      <p class="lead reveal">Online 1:1 coaching built around your calendar, your body and your goals, wherever you are. Not a template, a plan written for you, with a coach who holds the standard with you.</p>
     </div>
-    <div class="offer-grid">
+    <div class="std-grid">
+      <div class="std-card reveal">
+        <div class="tag">What&rsquo;s included</div>
+        <ul>
+          <li>Custom training program, written for you</li>
+          <li>Custom nutrition with a full meal and supplement plan</li>
+          <li>Weekly check-ins with Priscilla</li>
+          <li>Unlimited messaging and priority response</li>
+          <li>The mental and lifestyle side, not just workouts and food</li>
+          <li>Your next 90-day plan, built before day 90</li>
+        </ul>
+        <a class="btn btn-solid" href="https://book.reformathletics.net/priss">Book a Free Consult</a>
+        <a class="more" href="/online-coaching.html">See how online coaching works</a>
+      </div>
+      <div class="std-guarantees">
+        <div class="principle reveal"><h3>The Fit Guarantee</h3><p>If your plan doesn&rsquo;t fit your real life in the first two weeks, I rebuild it around your schedule at no extra cost.</p></div>
+        <div class="principle reveal"><h3>The Progress Guarantee</h3><p>Follow the plan and you&rsquo;ll see measurable progress by week 8. If not, I change your program and add extra check-ins at no extra cost until you do.</p></div>
+        <div class="principle reveal"><h3>The No-Restart Guarantee</h3><p>Finish your 12 weeks and your next 90-day plan is built and ready before day 90, so you never start from zero.</p></div>
+        <p class="fine">Guarantees apply to active coaching clients, cover program changes and extra check-ins only, and are not refunds. <a href="/roadmap/">See the full terms in the 12-week roadmap.</a> Results vary.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ways-to-train" class="in-person">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow reveal">In Spring Hill?</div>
+      <h2 class="title reveal">Add in-person sessions.</h2>
+      <p class="lead reveal">Pair The Reform Standard with hands-on training, or train in person on its own.</p>
+    </div>
+    <div class="offer-grid two">
       <div class="offer-card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div class="tag">In-Home</div><h3>Concierge Training</h3><p>I come to you. Private sessions in your home, residential gym, or the right outdoor space, across Spring Hill and Middle Tennessee.</p><a class="more" href="/concierge-training.html">Explore Concierge</a></div>
       <div class="offer-card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg></div><div class="tag">In-Gym</div><h3>Private Training</h3><p>One-on-one coaching in a professional gym. Technique, progression and accountability, session after session.</p><a class="more" href="/private-training.html">Explore Private Training</a></div>
-      <div class="offer-card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></div><div class="tag">Anywhere</div><h3>Online Coaching</h3><p>Custom programming, nutrition guidance and real check-ins, wherever your work takes you. Want hands-on sessions too? Add them with <a href="/hybrid-coaching.html">Hybrid Coaching</a>.</p><a class="more" href="/online-coaching.html">Explore Online Coaching</a></div>
     </div>
+    <p class="fine center reveal" style="margin-top:28px">Prefer both? <a href="/hybrid-coaching.html">Hybrid Coaching</a> combines online coaching with in-person sessions.</p>
   </div>
 </section>
 
@@ -158,20 +196,31 @@ s('note',early?'Early bird ends Dec 15, then $97 \u00b7 Founding class limited t
   </div>
 </section>
 
-<section>
+<section id="method">
   <div class="wrap">
     <div class="center">
-      <div class="eyebrow reveal">The Reform Process</div>
-      <h2 class="title reveal">Your plan is ready before you start.</h2>
+      <div class="eyebrow reveal">The REFORM Method</div>
+      <h2 class="title reveal">How busy women stop starting over.</h2>
+      <p class="lead reveal">A standard you build once and keep, on the good weeks and the hard ones.</p>
     </div>
-    <div class="timeline">
-      <div class="t-step reveal"><div class="node">1</div><h3>Consultation &amp; Assessment</h3><p>We meet virtually to talk goals, schedule and history. When it helps, I assess how you move in person, at your home or the gym.</p></div>
-      <div class="t-step reveal"><div class="node">2</div><h3>Your Custom Program</h3><p>I build it and send it before you begin, so you can review it and plan your groceries.</p></div>
-      <div class="t-step reveal"><div class="node">3</div><h3>Get-Started Check-In</h3><p>We walk through the plan together and adjust on the spot. This is separate from your monthly check-ins.</p></div>
-      <div class="t-step reveal"><div class="node">4</div><h3>First Session</h3><p>You train, with the plan already in your hands.</p></div>
-      <div class="t-step reveal"><div class="node">5</div><h3>30-Day Progress Review</h3><p>We look at what is working, then refine from there.</p></div>
+    <div class="method-grid">
+      <div class="m-card reveal"><span>R</span><h3>Reality Check</h3><p>Where you are today, honestly, so the plan starts from the truth.</p></div>
+      <div class="m-card reveal"><span>E</span><h3>Establish Your Standard</h3><p>The minimum you keep, even on your worst week.</p></div>
+      <div class="m-card reveal"><span>F</span><h3>Fuel for Your Life</h3><p>Nutrition that works on a normal day, a busy day and a day out.</p></div>
+      <div class="m-card reveal"><span>O</span><h3>Own the Mindset</h3><p>The stress, stories and habits that usually stall people.</p></div>
+      <div class="m-card reveal"><span>R</span><h3>Reinforce Weekly</h3><p>Check-ins and adjustments so you never drift alone.</p></div>
+      <div class="m-card reveal"><span>M</span><h3>Maintain and Raise the Bar</h3><p>Keep what you built, then ask more of it.</p></div>
     </div>
-    <p class="fine center reveal" style="max-width:62ch;margin:48px auto 0">Recurring coaching offers an optional three-month commitment at the standard rate, or month-to-month at a slightly higher rate. We will go over the details in your consultation.</p>
+    <div class="start-steps reveal">
+      <h3>Getting started</h3>
+      <ol>
+        <li><b>Free consult.</b> We talk goals, schedule and history.</li>
+        <li><b>Your custom program.</b> Sent before you begin.</li>
+        <li><b>Get-started check-in.</b> We walk through it together.</li>
+        <li><b>First session, then a 30-day review.</b></li>
+      </ol>
+    </div>
+    <p class="fine center reveal" style="max-width:62ch;margin:36px auto 0">Recurring coaching offers an optional three-month commitment at the regular rate, or month-to-month at a slightly higher rate. We will go over the details in your consultation.</p>
   </div>
 </section>
 <section id="journal-home" class="journal-home">
@@ -240,6 +289,6 @@ s('note',early?'Early bird ends Dec 15, then $97 \u00b7 Founding class limited t
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=20261208a" defer></script>
+<script src="assets/site.js?v=20261223a" defer></script>
 </body>
 </html>

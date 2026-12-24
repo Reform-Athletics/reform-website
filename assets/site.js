@@ -86,3 +86,13 @@ window.chatwootSettings = { position: 'right', type: 'standard', launcherTitle: 
     window.chatwootSDK.run({ websiteToken: 'Egfzn3NvW29C4rVHodsqrH6T', baseUrl: BASE_URL });
   };
 })(document, "script");
+
+/* Top banner: challenge message until Jan 3, then back to the booking line */
+(function () {
+  var b = document.getElementById('topBanner');
+  if (!b) return;
+  if (Date.now() >= Date.UTC(2027, 0, 4, 6, 0, 0)) {
+    var d = b.getAttribute('data-default');
+    if (d) b.innerHTML = d;
+  }
+})();
