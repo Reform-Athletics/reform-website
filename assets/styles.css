@@ -729,3 +729,6 @@ header.site{position:sticky;top:0;z-index:60}
 .res-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;text-align:left}
 @media (max-width:900px){.res-row{grid-template-columns:1fr}}
 .res-row .quote-card blockquote,.res-grid .quote-card blockquote{font-size:1.05rem}
+
+.res-stats{display:grid;gap:24px}
+.res-stats .res-stat{padding:26px 28px}
