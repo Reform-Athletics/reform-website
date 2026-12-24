@@ -725,3 +725,7 @@ header.site{position:sticky;top:0;z-index:60}
 .res-stat em{font-style:normal;color:var(--rose);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase}
 @media (max-width:900px){.std-grid,.res-grid{grid-template-columns:1fr}.method-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.method-grid,.offer-grid.two{grid-template-columns:1fr}}
+
+.res-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;text-align:left}
+@media (max-width:900px){.res-row{grid-template-columns:1fr}}
+.res-row .quote-card blockquote,.res-grid .quote-card blockquote{font-size:1.05rem}
