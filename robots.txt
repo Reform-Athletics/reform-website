@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /thanks.html
 Disallow: /2-percent/guides/
+Disallow: /twilio%20proof%20update/
 
 Sitemap: https://reformathletics.net/sitemap.xml
