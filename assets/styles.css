@@ -849,3 +849,17 @@ main{counter-reset:sec}
 .arch-cap{margin-top:30px!important}
 .start-steps{margin-left:0!important;max-width:none!important}
 #method .fine.center{text-align:left!important;margin-left:0!important}
+
+
+/* ---------- Accessibility ---------- */
+#the-standard .eyebrow{color:var(--black);opacity:1}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:var(--rose);color:var(--black);padding:12px 18px;font-weight:600;border-radius:2px;transition:top .15s}
+.skip:focus{top:12px}
+.form input:focus,.form select:focus,.form textarea:focus,.edit-form input:focus,.contact-card .form input:focus,.contact-card .form select:focus,.contact-card .form textarea:focus{outline:2px solid var(--rose);outline-offset:2px}
+.rc-pause{display:block;margin:14px 0 0 auto;background:none;border:1px solid var(--hairline);color:var(--muted);font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border-radius:2px;cursor:pointer}
+.rc-pause:hover{color:var(--ivory);border-color:var(--rose)}
+.rc-bar{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.rc-bar .rc-dots{margin-top:0}
+.rc-bar .rc-pause{margin:0}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important}.intro{display:none!important}}
+.rc-static .rc-bar{display:none}
