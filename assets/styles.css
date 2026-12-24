@@ -807,3 +807,45 @@ section + section:before{width:100%;max-width:var(--maxw);opacity:.6}
 .ch-card{border-radius:4px!important;background:#111112!important;box-shadow:none!important;border:1px solid var(--hairline)!important}
 .ch-card:nth-child(2),.ch-card:nth-child(3){margin-left:0}
 .coach-photo{display:block!important}.coach-photo img{display:block}.cred-chip{width:auto!important}
+
+
+/* ---------- Personality: a few deliberate, human touches ---------- */
+/* paper grain over the whole page */
+body:after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+/* hand-drawn underline under one hero phrase */
+h1 em.ul{font-style:italic;color:var(--rose-light);position:relative;white-space:nowrap}
+h1 em.ul:after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.12em;height:.28em;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M3 13 C60 4, 120 17, 180 8 S270 12, 297 5' fill='none' stroke='%23c08a78' stroke-width='4' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
+/* hard offset block behind the hero photo */
+.arch{position:relative}
+.arch .frame{position:relative;z-index:1}
+.arch:before{display:block!important;content:"";position:absolute;z-index:0;left:22px;top:22px;right:-22px;bottom:34px;background:var(--rose);border-radius:4px}
+.arch-cap{position:relative;z-index:1}
+/* The Standard as a full-bleed rose block */
+#the-standard{background:var(--rose);color:var(--black)}
+#the-standard:before{display:none!important}
+#the-standard .eyebrow{color:var(--black);opacity:.7}
+#the-standard .title{color:var(--black)}
+#the-standard .lead{color:rgba(11,11,12,.78)}
+#the-standard .std-card{background:var(--black)!important;border:0!important}
+#the-standard .principle{background:var(--black)!important;border:0!important}
+#the-standard .std-guarantees .fine{color:rgba(11,11,12,.75)}
+#the-standard .std-guarantees .fine a{color:var(--black);text-decoration:underline}
+#the-standard .btn-solid{background:var(--rose)}
+#the-standard + section:before{display:none!important}
+/* oversized letters in the REFORM Method */
+.m-card span{font-size:5.2rem;line-height:.8;margin-bottom:14px;color:var(--rose)}
+.m-card{padding:26px 24px 28px}
+/* numbered section labels on the homepage */
+main{counter-reset:sec}
+#proof .eyebrow:before,#the-standard .eyebrow:before,#ways-to-train .eyebrow:before,#method .eyebrow:before,#challenge .eyebrow:before{counter-increment:sec;content:"0" counter(sec) "  /  ";letter-spacing:.2em}
+#the-standard .std-card,#the-standard .principle{color:var(--ivory)}
+#the-standard .std-card h3,#the-standard .principle h3,#the-standard .std-card li{color:var(--ivory)}
+#the-standard .principle p{color:var(--muted)}
+#the-standard .std-card .more{color:var(--ivory)}
+#the-standard .std-card .tag{color:var(--rose)}
+.arch:before{bottom:70px!important}
+.arch-cap{margin-top:30px!important}
+.start-steps{margin-left:0!important;max-width:none!important}
+#method .fine.center{text-align:left!important;margin-left:0!important}
